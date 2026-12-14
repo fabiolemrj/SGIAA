@@ -161,7 +161,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Tratamento padronizado de erros (`GlobalExceptionHandler`); logging estruturado; auditoria base (`AuditoriaService`).
 - [x] Swagger/OpenAPI, health checks, CORS, HTTPS.
 - [x] Workflow inicial de CI (build + testes backend).
-- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 51 testes unitários verdes.
+- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 64 testes unitários verdes.
 
 ### Fase 2 — Cadastros de base
 - [x] Usuários, perfis e permissões (entidades, seed e CRUD completos).
@@ -184,12 +184,14 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [~] Situação e histórico por encontro (implementado; sem captura do usuário autenticado no histórico — pendência menor).
 
 ### Fase 4 — Regras avançadas
-- Validação centralizada de conflitos (`ScheduleConflictValidator`, `RoomAvailabilityService`, `InstructorAvailabilityService`, `InstructorEligibilityService`).
-- Sequência acadêmica (`AcademicSequenceValidator`).
-- Agendamento automático (`CalendarGenerationService`): prévia + confirmação.
-- Duração variável e último encontro reduzido.
-- Recálculo de carga horária (`WorkloadCalculator`).
-- Feriados/recessos e intervalo entre disciplinas (isolado, aguardando PF-01).
+- [x] Validação centralizada de conflitos (`ScheduleConflictValidator`: instrutor ativo/apto/disponível e ambiente ativo/capacidade/ocupação, com intervalos semiabertos `[início, fim)`).
+- [x] Sequência acadêmica (`AcademicSequenceValidator`).
+- [x] Agendamento automático com prévia (`CalendarGenerationService` + `POST /api/v1/programacoes/{id}/gerar-previa`).
+- [x] Duração variável e último encontro reduzido (`WorkloadCalculator`).
+- [x] Feriados/recessos ignorados na geração.
+- [~] Confirmação da geração (persistência dos encontros) — pendente.
+- [~] Recálculo de carga horária (`WorkloadCalculator` pronto; endpoint de recálculo pendente).
+- [~] Intervalo entre disciplinas — isolado como pendência (PF-01, unidade não decidida); não assumido.
 
 ### Fase 5 — Reorganização
 - Prévia consolidada (`CalendarReorganizationService`).
