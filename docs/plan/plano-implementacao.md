@@ -161,7 +161,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Tratamento padronizado de erros (`GlobalExceptionHandler`); logging estruturado; auditoria base (`AuditoriaService`).
 - [x] Swagger/OpenAPI, health checks, CORS, HTTPS.
 - [x] Workflow inicial de CI (build + testes backend).
-- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 43 testes unitários verdes.
+- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 51 testes unitários verdes.
 
 ### Fase 2 — Cadastros de base
 - [x] Usuários, perfis e permissões (entidades, seed e CRUD completos).
@@ -176,10 +176,12 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Casos de uso, repositórios e controllers (CRUD): **todos os cadastros de base concluídos** — Cursos, Instrutores (incl. detalhes), Módulos, Disciplinas, DisciplinaSequencia, Ambientes (incl. recursos), Turmas, Períodos Letivos, Feriados/Recessos e Usuários/Perfis/Permissões (padrão vertical slice).
 
 ### Fase 3 — Agenda básica
-- Programações e encontros individuais.
-- Consultas e filtros combinados (curso, disciplina, instrutor, turma).
-- Visualizações diária, semanal e mensal.
-- Alteração individual; situação e histórico por encontro.
+- [x] Programações (curso, módulo, disciplina, turma, instrutor, ambiente, datas, dias da semana, horários).
+- [x] Encontros individuais (criação, remanejamento, situação e histórico por encontro).
+- [x] Consultas e filtros combinados (curso, disciplina, instrutor, turma e período).
+- [x] Visualizações diária, semanal e mensal (via filtro de período na `/api/v1/agenda`).
+- [x] Alteração individual com registro de histórico.
+- [~] Situação e histórico por encontro (implementado; sem captura do usuário autenticado no histórico — pendência menor).
 
 ### Fase 4 — Regras avançadas
 - Validação centralizada de conflitos (`ScheduleConflictValidator`, `RoomAvailabilityService`, `InstructorAvailabilityService`, `InstructorEligibilityService`).
