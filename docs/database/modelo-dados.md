@@ -1,0 +1,99 @@
+# Modelo de Dados — SGIAA
+
+**Versão:** 1.0
+**Base:** Especificação Técnica 2.0 (§9, §20), Documentação Funcional 1.4
+**Status:** Referência conceitual. O modelo físico definitivo, migrations, índices e restrições serão produzidos e versionados na implementação.
+
+---
+
+## 1. Convenções
+
+- MySQL como banco relacional central (8.4 LTS).
+- `snake_case` para tabelas e colunas.
+- Chaves primárias e estrangeiras padronizadas.
+- Índices definidos a partir de consultas e regras de integridade.
+- Preferir inativação a exclusão física quando houver histórico/referência operacional.
+- Nunca armazenar segredos, senhas ou tokens em tabelas de auditoria.
+- Política de exclusão/retensão: pendente (PT-07) — registrar proposta e submeter à decisão.
+
+---
+
+## 2. Entidades conceituais por domínio
+
+### 2.1 Identidade e autorização
+`usuario`, `perfil`, `permissao`, `usuario_perfil`, `perfil_permissao` (ou associação equivalente), `usuario_permissao` (se permissões individuais), entidades de sessão/refresh token (ADR-002).
+
+Regras: senhas somente hash seguro; tokens/credenciais fora de logs; permissões verificadas no backend; extensão futura para provedores externos sem acoplar domínio ao provedor.
+
+### 2.2 Instrutores
+`instrutor`, `instrutor_formacao`, `instrutor_curso`, `instrutor_certificacao`, `instrutor_experiencia`, `instrutor_qualificacao`, `instrutor_disponibilidade`, `instrutor_disciplina_aptidao`.
+
+- Múltiplos registros de qualificação independentes (inclusão/edição/consulta).
+- Aptidão com vínculo explícito instrutor × disciplina e status `Pendente`/`Apto`/`Não apto`.
+- **Não derivar aptidão automaticamente da formação.**
+- Ver ADR-003 para a decisão de modelagem das qualificações.
+
+### 2.3 Estrutura acadêmica
+`curso`, `modulo`, `disciplina`, `disciplina_sequencia` (ou atributo/associação equivalente).
+
+- Curso possui módulos; módulo pertence a curso e possui disciplinas; disciplina pertence a módulo.
+- Sequência acadêmica opcional, sem obrigar todas as disciplinas a participar.
+
+### 2.4 Ambientes
+`ambiente`, `ambiente_recurso`, `recurso`.
+
+- Capacidade máxima numérica, validada contra a quantidade de alunos da turma quando o ambiente for informado.
+
+### 2.5 Turmas e períodos
+`turma`, `periodo_letivo` (opcional), associação turma × período.
+
+- Turma armazena quantidade de alunos (sem cadastro individual na v1).
+- Funcionamento da agenda não depende de períodos cadastrados.
+
+### 2.6 Agenda
+`programacao`, `programacao_disciplina` (ou estrutura equivalente), `encontro`, `encontro_historico`, `feriado_recesso`, `reorganizacao_calendario` (ou registro de operação equivalente).
+
+Distinguir:
+- A programação/planejamento.
+- Cada encontro individual.
+- A situação de execução de cada encontro.
+- O histórico de alterações.
+- Os recursos efetivamente associados a cada encontro.
+
+Uma disciplina em turmas diferentes gera programações independentes.
+
+### 2.7 E-mail e auditoria
+`email_envio`, `email_envio_tentativa` (se separar solicitação de tentativas), `auditoria_evento`.
+
+- Histórico de tentativa não pode ser sobrescrito por reenvio.
+- Auditoria: ator, data/hora, módulo, operação, identificador do registro, valores anteriores/novos, resultado e origem Web/Mobile.
+
+---
+
+## 3. Integridade e histórico
+
+- Chaves estrangeiras e restrições de integridade definidas.
+- Transações em operações que alterem múltiplos registros.
+- Índices para consultas da agenda por: período, instrutor, turma, disciplina, ambiente.
+- Entidades de domínio não dependem do EF Core; mapeamentos na Infrastructure.
+- Evitar lazy loading implícito e N+1; projetar consultas para DTOs quando adequado.
+- Concorrência otimista (ou equivalente) nas operações em que alterações simultâneas possam invalidar prévias.
+
+---
+
+## 4. Operações atômicas (transações)
+
+- Confirmação da geração de programação.
+- Recálculo de encontros após mudança de carga horária.
+- Reorganização de calendário.
+- Alteração em lote de encontros futuros.
+
+Em falha de validação obrigatória, rollback integral (nenhuma parte permanece aplicada).
+
+---
+
+## 5. Migrations
+
+- Migrations versionadas (EF Core, provedor `MySql.EntityFrameworkCore`).
+- Não executar migrations automaticamente em produção sem estratégia controlada.
+- Estratégia de backup/restauração por ambiente (ver docs/deployment).

@@ -7,6 +7,11 @@ Sistema para administrar instrutores, qualificações, cursos, módulos, discipl
 - **Funcional (fonte de verdade das regras de negócio):** `docs/functional/documentacao-funcional-1.4.md`
 - **Técnica (arquitetura e diretrizes):** `docs/techinical/especificacao-tecnica-2.0.md`
 - **Plano de implementação:** `docs/plan/plano-implementacao.md`
+- **Arquitetura:** `docs/architecture/arquitetura.md`
+- **Contrato da API:** `docs/api/contrato-api.md`
+- **Modelo de dados:** `docs/database/modelo-dados.md`
+- **Regras de negócio consolidadas:** `docs/business-rules/regras-negocio.md`
+- **Implantação e ambientes:** `docs/deployment/implantacao.md`
 - **ADRs:** `docs/adr/`
 
 ## Stack
