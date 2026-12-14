@@ -1,6 +1,6 @@
 # ADR-004 — Abstração de provedores de login externos
 
-**Status:** Proposta (a confirmar antes da Fase 1/2)
+**Status:** Aprovada
 **Data:** 2026-12-14
 **Pendências relacionadas:** PT-10 (parcial)
 
@@ -22,4 +22,4 @@ A Documentação Funcional 1.4 (§4.3) exige que o modelo permita futura integra
 
 ## Decisão
 
-Aguardando confirmação.
+Aprovada em 2026-12-14: contrato `IExternalLoginProvider` na Application/Domain; implementação inicial apenas do provedor local (usuário/senha com hash seguro); Google/Microsoft entram depois como implementações do mesmo contrato, sem alterar regras de domínio. Tabela `usuario` preparada com campo opcional de identificador externo/provedor.

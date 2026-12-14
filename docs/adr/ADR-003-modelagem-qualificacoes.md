@@ -1,6 +1,6 @@
 # ADR-003 — Modelagem das qualificações do instrutor
 
-**Status:** Proposta (a confirmar antes da Fase 2)
+**Status:** Aprovada
 **Data:** 2026-12-14
 **Pendências relacionadas:** nenhuma direta (decisão técnica)
 
@@ -29,4 +29,4 @@ Cada tabela mantém os campos aplicáveis à sua natureza (nome/título, institu
 
 ## Decisão
 
-Aguardando confirmação.
+Aprovada em 2026-12-14: tabelas especializadas (`instrutor_formacao`, `instrutor_curso`, `instrutor_certificacao`, `instrutor_experiencia`, `instrutor_qualificacao`), cada uma com os campos aplicáveis à sua natureza e vínculo a `instrutor`. Documentos comprobatórios permanecem fora da v1.

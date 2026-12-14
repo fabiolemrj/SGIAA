@@ -62,8 +62,8 @@ A matriz numérica definitiva é pendência formal (PT-01 / PF-06). A proposta a
 |---|---|---|
 | ADR-001 | Matriz de versões (.NET, Angular, MAUI, MySQL, dependências) | **Aprovada** (2026-12-14) |
 | ADR-002 | Mecanismo de autenticação/sessão/token (login próprio + preparação Google/Microsoft) | **Aprovada** (2026-12-14) — JWT + refresh token |
-| ADR-003 | Modelagem de qualificações do instrutor (tabelas especializadas vs. estrutura consolidada) | **Proposta** (tabelas especializadas) — confirmar antes da Fase 2 |
-| ADR-004 | Abstração de provedores de login externos sem acoplar domínio | **Proposta** (`IExternalLoginProvider`) — confirmar |
+| ADR-003 | Modelagem de qualificações do instrutor (tabelas especializadas vs. estrutura consolidada) | **Aprovada** (2026-12-14) — tabelas especializadas |
+| ADR-004 | Abstração de provedores de login externos sem acoplar domínio | **Aprovada** (2026-12-14) — `IExternalLoginProvider` |
 | ADR-005 | Unidade do intervalo entre disciplinas (PF-01 / PT-02) | Bloqueado por decisão funcional |
 | ADR-006 | Comportamento quando o período não comporta a carga horária (PF-02 / PT-03) | Bloqueado por decisão funcional |
 
