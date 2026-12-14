@@ -164,14 +164,16 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 21 testes unitários verdes.
 
 ### Fase 2 — Cadastros de base
-- Usuários, perfis e permissões.
-- Instrutores e qualificações (ADR-003).
-- Disponibilidade semanal (dias + horários exatos).
-- Cursos, módulos, disciplinas e sequência opcional.
-- Aptidão instrutor-disciplina (Pendente/Apto/Não apto; decisão humana).
-- Ambientes e recursos.
-- Turmas e períodos letivos opcionais.
-- Feriados e recessos.
+- [~] Usuários, perfis e permissões (entidades e seed prontos; CRUD pendente).
+- [x] Entidades de domínio: instrutores e qualificações (ADR-003 — tabelas especializadas).
+- [x] Entidades de domínio: disponibilidade semanal (dias + horários exatos).
+- [x] Entidades de domínio: cursos, módulos, disciplinas e sequência opcional.
+- [x] Entidades de domínio: aptidão instrutor-disciplina (Pendente/Apto/Não apto).
+- [x] Entidades de domínio: ambientes e recursos.
+- [x] Entidades de domínio: turmas e períodos letivos opcionais.
+- [x] Entidades de domínio: feriados e recessos.
+- [x] Mapeamentos EF Core + migration `Fase2CadastrosBase`.
+- [ ] Casos de uso, repositórios e controllers (CRUD) — próximo passo.
 
 ### Fase 3 — Agenda básica
 - Programações e encontros individuais.
