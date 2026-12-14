@@ -1,0 +1,265 @@
+# PLANO DE IMPLEMENTAÇÃO — SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA (SGIAA)
+
+**Versão:** 0.1 (rascunho para revisão)
+**Data:** 2026-12-14
+**Base normativa:**
+- Documentação Funcional 1.4 (fonte de verdade para regras de negócio)
+- Especificação Técnica 2.0 (arquitetura e diretrizes de implementação)
+
+**Regra de precedência:** em caso de divergência, a Documentação Funcional 1.4 prevalece nas regras de negócio; a Especificação Técnica 2.0 orienta arquitetura e implementação. Nenhuma pendência será resolvida por suposição.
+
+---
+
+## 1. Estado atual do repositório (Fase 0 — Descoberta)
+
+**Constatações da inspeção:**
+
+| Item | Situação encontrada |
+|---|---|
+| Repositório | `c:\SGIAA` contém apenas a pasta `docs/` |
+| Documentação | `docs/functional/documentacao-funcional-1.4.md` e `docs/techinical/especificacao-tecnica-2.0.md` presentes |
+| Solução .NET | Não existe |
+| Projeto Angular | Não existe |
+| Projeto .NET MAUI | Não existe |
+| Docker/Compose | Não existe |
+| CI/CD (.github) | Não existe |
+| Git | Repositório ainda não inicializado (sem `.git`) |
+
+**Conclusão:** repositório vazio. Aplicar §2 da Especificação Técnica 2.0: criar a estrutura definida no documento, preservando a pasta `docs/` existente e corrigindo o diretório `techinical` → `technical` (registrar como desvio documentado) somente se aprovado.
+
+**Ações da Fase 0:**
+1. Inicializar repositório Git e criar `.gitignore` adequado (.NET, Angular, MAUI, IDEs, Docker, `.env`).
+2. Criar a árvore de diretórios da solução.
+3. Registrar os ADRs listados na seção 3.
+4. Obter aprovação da matriz de versões (ADR-001) — **aprovada em 2026-12-14** (SDK .NET 10.0.405 instalado).
+5. Registrar e escalar as pendências da seção 7.
+
+---
+
+## 2. Matriz de versões proposta (ADR-001 — aguarda aprovação)
+
+A matriz numérica definitiva é pendência formal (PT-01 / PF-06). A proposta abaixo deve ser validada contra as matrizes de compatibilidade oficiais antes de fixar as versões. **Nada será instalado ou fixado sem aprovação.**
+
+| Componente | Proposta | Fundamentação / observação |
+|---|---|---|
+| .NET SDK | 10 (LTS) | LTS atual em 2026; suporte estendido |
+| ASP.NET Core | 10 | Incluído no SDK .NET |
+| Entity Framework Core | 10 | Incluído no SDK .NET |
+| MySql.EntityFrameworkCore (Oracle) | 10.0.12 | Provedor oficial; Pomelo não suporta EF Core 10 (ver ADR-001, Emenda 1) |
+| Angular | Última versão estável (20.x/21.x) | Confirmar versão vigente na data de início |
+| Node.js | 24 (LTS) | LTS ativo |
+| .NET MAUI | 10 | Alinhado ao SDK .NET |
+| MySQL | 8.4 (LTS) | Série LTS da 8.x; confirmar compatibilidade com o provedor |
+| Docker / Docker Compose | Estável atual | Imagens oficiais e suportadas |
+
+**Critérios obrigatórios (§3.2):** somente versões estáveis/oficialmente suportadas; LTS quando adequado; sem Preview/Beta/RC; compatibilidade verificada entre si.
+
+---
+
+## 3. Decisões de arquitetura a registrar (ADRs)
+
+| ADR | Tema | Status |
+|---|---|---|
+| ADR-001 | Matriz de versões (.NET, Angular, MAUI, MySQL, dependências) | **Aprovada** (2026-12-14) |
+| ADR-002 | Mecanismo de autenticação/sessão/token (login próprio + preparação Google/Microsoft) | **Aprovada** (2026-12-14) — JWT + refresh token |
+| ADR-003 | Modelagem de qualificações do instrutor (tabelas especializadas vs. estrutura consolidada) | A registrar na Fase 2 |
+| ADR-004 | Abstração de provedores de login externos sem acoplar domínio | A registrar na Fase 1 |
+| ADR-005 | Unidade do intervalo entre disciplinas (PF-01 / PT-02) | Bloqueado por decisão funcional |
+| ADR-006 | Comportamento quando o período não comporta a carga horária (PF-02 / PT-03) | Bloqueado por decisão funcional |
+
+**Premissa de arquitetura (Fase 1):** Clean Architecture com os projetos `Domain`, `Application`, `Infrastructure` e `Api`; dependências apontando para o núcleo; regras de negócio somente no backend.
+
+---
+
+## 4. Estrutura de solução a criar
+
+Conforme §5 da Especificação Técnica 2.0, adaptada ao nome `SGIAA`:
+
+```text
+c:\SGIAA\
+├── docs\                       (existente; renomear techinical → technical se aprovado)
+│   ├── functional\
+│   ├── technical\
+│   ├── architecture\
+│   ├── api\
+│   ├── database\
+│   ├── business-rules\
+│   ├── adr\
+│   ├── plan\
+│   └── deployment\
+├── src\
+│   ├── backend\
+│   │   ├── SGIAA.Domain\
+│   │   ├── SGIAA.Application\
+│   │   ├── SGIAA.Infrastructure\
+│   │   └── SGIAA.Api\
+│   ├── web\
+│   │   └── sgiaa-web\
+│   └── mobile\
+│       └── SGIAA.Mobile\
+├── tests\
+│   ├── SGIAA.Domain.Tests\
+│   ├── SGIAA.Application.Tests\
+│   ├── SGIAA.Infrastructure.Tests\
+│   └── SGIAA.Api.Tests\
+├── deploy\
+│   ├── docker\
+│   └── scripts\
+├── .github\
+│   └── workflows\
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+> Nomes de solução/projetos confirmados na Fase 1. A correção do diretório `techinical` é proposta, mas depende de aprovação para não quebrar referências existentes.
+
+---
+
+## 5. Modelo de dados (do conceitual ao físico)
+
+O modelo lógico de referência está em §9 da Especificação Técnica. O modelo físico, migrations, índices e restrições serão produzidos na Fase 1/2. Mapeamento inicial por domínio:
+
+| Domínio | Entidades/tabelas previstas |
+|---|---|
+| Identidade e acesso | `usuario`, `perfil`, `permissao`, `usuario_perfil`, `perfil_permissao`, `usuario_permissao` (se necessário), sessão/refresh token (conforme ADR-002) |
+| Instrutores | `instrutor`, `instrutor_formacao`, `instrutor_curso`, `instrutor_certificacao`, `instrutor_experiencia`, `instrutor_qualificacao`, `instrutor_disponibilidade`, `instrutor_disciplina_aptidao` |
+| Estrutura acadêmica | `curso`, `modulo`, `disciplina`, `disciplina_sequencia` |
+| Ambientes | `ambiente`, `ambiente_recurso`, `recurso` |
+| Turmas e períodos | `turma`, `periodo_letivo`, associação turma × período |
+| Agenda | `programacao`, `programacao_disciplina`, `encontro`, `encontro_historico`, `feriado_recesso`, `reorganizacao_calendario` |
+| E-mail e auditoria | `email_envio`, `email_envio_tentativa`, `auditoria_evento` |
+
+**Regras fixas:** senhas somente como hash seguro; auditoria sem segredos; inativação preferida a exclusão física; transações em operações de múltiplos registros; índices para agenda por período, instrutor, turma, disciplina e ambiente.
+
+---
+
+## 6. Roadmap de implementação
+
+Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com build/testes aprovados e documentação atualizada.
+
+### Fase 0 — Descoberta (esta etapa)
+- [x] Ler os dois documentos integralmente.
+- [x] Inspecionar o repositório.
+- [x] Elaborar este plano.
+- [x] Aprovar matriz de versões (ADR-001).
+- [x] Aprovar mecanismo de autenticação (ADR-002).
+- [x] Instalar SDK .NET 10.0.405.
+- [x] Emenda ADR-001: provedor MySQL → MySql.EntityFrameworkCore 10.0.12.
+- [x] Inicializar Git e `.gitignore`.
+- [x] Criar árvore de diretórios da solução backend.
+- [x] Solução `SGIAA.slnx` com os 4 projetos e referências (build verde).
+
+### Fase 1 — Fundação
+- Solução .NET (`SGIAA.Domain`, `SGIAA.Application`, `SGIAA.Infrastructure`, `SGIAA.Api`).
+- Configuração de ambientes (dev/homolog/prod) e `.env.example`.
+- MySQL + migrations iniciais (identidade, auditoria, feriados/recessos).
+- Autenticação (login/senha) e autorização (RBAC) conforme ADR-002.
+- Tratamento padronizado de erros; logging estruturado; auditoria base.
+- Swagger/OpenAPI, health checks, CORS, HTTPS.
+- Workflow inicial de CI (build + testes backend).
+
+### Fase 2 — Cadastros de base
+- Usuários, perfis e permissões.
+- Instrutores e qualificações (ADR-003).
+- Disponibilidade semanal (dias + horários exatos).
+- Cursos, módulos, disciplinas e sequência opcional.
+- Aptidão instrutor-disciplina (Pendente/Apto/Não apto; decisão humana).
+- Ambientes e recursos.
+- Turmas e períodos letivos opcionais.
+- Feriados e recessos.
+
+### Fase 3 — Agenda básica
+- Programações e encontros individuais.
+- Consultas e filtros combinados (curso, disciplina, instrutor, turma).
+- Visualizações diária, semanal e mensal.
+- Alteração individual; situação e histórico por encontro.
+
+### Fase 4 — Regras avançadas
+- Validação centralizada de conflitos (`ScheduleConflictValidator`, `RoomAvailabilityService`, `InstructorAvailabilityService`, `InstructorEligibilityService`).
+- Sequência acadêmica (`AcademicSequenceValidator`).
+- Agendamento automático (`CalendarGenerationService`): prévia + confirmação.
+- Duração variável e último encontro reduzido.
+- Recálculo de carga horária (`WorkloadCalculator`).
+- Feriados/recessos e intervalo entre disciplinas (isolado, aguardando PF-01).
+
+### Fase 5 — Reorganização
+- Prévia consolidada (`CalendarReorganizationService`).
+- Recalcular encontros futuros; preservar realizados.
+- Transação/rollback integral.
+- Permissão `CALENDARIO_REORGANIZAR_PERIODOS`.
+- Auditoria detalhada.
+
+### Fase 6 — Aplicações
+- Web Angular: login, cadastros, agenda, filtros, prévia/confirmação, histórico.
+- Mobile .NET MAUI (MVVM): agenda e reorganização para coordenação; sem funções para instrutores; escopo mínimo conforme PT-06.
+
+### Fase 7 — Comunicação e entrega
+- Prévia e envio manual de e-mail (Web) com histórico de tentativas.
+- Testes integrados; Docker Compose (backend, frontend, MySQL); health checks; volume persistente.
+- GitHub Actions completos (restore, build, testes, lint, artefatos, deploy com aprovação).
+- Documentação de deploy, backup e restore.
+
+---
+
+## 7. Pendências que bloqueiam decisões
+
+Nenhuma será resolvida por suposição.
+
+### Pendências funcionais (Documentação Funcional 1.4)
+
+| ID | Pendência | Impacto | Bloqueia |
+|---|---|---|---|
+| PF-01 | Unidade do intervalo entre disciplinas (dias corridos vs. dias selecionados) | Gerador de calendário | Fase 4 (isolar regra até decidir) |
+| PF-02 | Comportamento quando período não comporta carga horária | Gerador de calendário | Fase 4 |
+| PF-03 | Regras para alteração de horário/duração após aulas realizadas | Alterações na agenda | Fase 4/5 |
+| PF-04 | Envio manual de e-mail no Mobile | Escopo Mobile | Fase 6/7 (não obrigatório) |
+| PF-05 | Cadastros/alterações adicionais no Mobile | Escopo Mobile | Fase 6 |
+| PF-06 | Matriz numérica definitiva de versões | Fundação | Fase 1 (ADR-001) |
+
+### Pendências técnicas (Especificação Técnica 2.0)
+
+| ID | Pendência | Impacto | Bloqueia |
+|---|---|---|---|
+| PT-01 | Matriz numérica definitiva | Fundação | Fase 1 (ADR-001) |
+| PT-02 | Unidade do intervalo entre disciplinas | Gerador | Fase 4 |
+| PT-03 | Período insuficiente para carga horária | Gerador | Fase 4 |
+| PT-04 | Regras pós-aulas realizadas | Agenda | Fase 4/5 |
+| PT-05 | Envio manual de e-mail no Mobile | Mobile | Fase 6/7 |
+| PT-06 | Escopo exato de cadastros no Mobile | Mobile | Fase 6 |
+| PT-07 | Retenção de auditoria e dados pessoais | Segurança/LGPD | Registrar proposta; decisão antes de produção |
+| PT-08 | Alvos/plataformas de distribuição MAUI | Pipeline MAUI | Fase 6/7 |
+| PT-09 | Provedor/configuração do serviço de e-mail | E-mail | Fase 7 |
+| PT-10 | Estratégia de sessão/token e provedores futuros | Auth | Fase 1 (ADR-002) |
+
+---
+
+## 8. Critérios de aceitação e gates de qualidade
+
+Funcionalidade concluída exige (§28): caso de uso na camada correta, persistência migrada, API com autorização, Web/Mobile consumindo a API sem duplicar regras, testes aprovados, logs/auditoria adequados, documentação atualizada, sem segredos no repositório e comportamento fiel à Documentação Funcional 1.4.
+
+Gates (§24.5): Architecture, Business Rules, Database, Backend, Frontend, Mobile, Security, Performance, Tests, Documentation, Deployment.
+
+Critérios funcionais mínimos: os 20 itens da §23 da Documentação Funcional 1.4.
+
+---
+
+## 9. Riscos e mitigação
+
+| Risco | Mitigação |
+|---|---|
+| Início da implementação antes da aprovação de versões | Bloquear Fase 1 até ADR-001 aprovado |
+| Suposição de comportamento em itens pendentes | Lista explícita de pendências; isolar regras afetadas |
+| Regras de negócio duplicadas no frontend | Backend como autoridade final; testes de integração |
+| Divergência documental | Registrar divergência e solicitar decisão antes de alterar comportamento |
+| Segredos no repositório | `.gitignore`, `.env.example`, secret manager, varredura antes de produção |
+
+---
+
+## 10. Próximos passos imediatos
+
+1. Aprovar ADR-001 (matriz de versões).
+2. Aprovar ADR-002 (mecanismo de autenticação/sessão).
+3. Inicializar Git e criar a estrutura da solução.
+4. Iniciar a Fase 1 (Fundação).

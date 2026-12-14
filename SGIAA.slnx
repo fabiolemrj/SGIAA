@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/SGIAA.Api/SGIAA.Api.csproj" />
+    <Project Path="src/backend/SGIAA.Application/SGIAA.Application.csproj" />
+    <Project Path="src/backend/SGIAA.Domain/SGIAA.Domain.csproj" />
+    <Project Path="src/backend/SGIAA.Infrastructure/SGIAA.Infrastructure.csproj" />
+  </Folder>
+</Solution>
