@@ -161,7 +161,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Tratamento padronizado de erros (`GlobalExceptionHandler`); logging estruturado; auditoria base (`AuditoriaService`).
 - [x] Swagger/OpenAPI, health checks, CORS, HTTPS.
 - [x] Workflow inicial de CI (build + testes backend).
-- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 68 testes unitários verdes.
+- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 70 testes unitários verdes.
 
 ### Fase 2 — Cadastros de base
 - [x] Usuários, perfis e permissões (entidades, seed e CRUD completos).
@@ -194,11 +194,11 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [~] Intervalo entre disciplinas — isolado como pendência (PF-01, unidade não decidida); não assumido.
 
 ### Fase 5 — Reorganização
-- Prévia consolidada (`CalendarReorganizationService`).
-- Recalcular encontros futuros; preservar realizados.
-- Transação/rollback integral.
-- Permissão `CALENDARIO_REORGANIZAR_PERIODOS`.
-- Auditoria detalhada.
+- [x] Prévia consolidada (`CalendarReorganizationService.GerarPreviaAsync` — encontros removidos, criados e preservados).
+- [x] Recalcular encontros futuros; preservar realizados.
+- [x] Transação/rollback integral (`ReorganizacaoRepository.SubstituirFuturosAsync` em um único `SaveChanges`).
+- [x] Permissão `CALENDARIO_REORGANIZAR_PERIODOS` (`ReorganizacoesController`).
+- [x] Auditoria detalhada (evento `Agenda/Reorganizar`).
 
 ### Fase 6 — Aplicações
 - Web Angular: login, cadastros, agenda, filtros, prévia/confirmação, histórico.
