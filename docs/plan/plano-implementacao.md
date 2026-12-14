@@ -154,13 +154,13 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Registrar ADR-003/004 (propostas) e ADR-005/006 (bloqueadas).
 
 ### Fase 1 — Fundação
-- Solução .NET (`SGIAA.Domain`, `SGIAA.Application`, `SGIAA.Infrastructure`, `SGIAA.Api`).
-- Configuração de ambientes (dev/homolog/prod) e `.env.example`.
-- MySQL + migrations iniciais (identidade, auditoria, feriados/recessos).
-- Autenticação (login/senha) e autorização (RBAC) conforme ADR-002.
-- Tratamento padronizado de erros; logging estruturado; auditoria base.
-- Swagger/OpenAPI, health checks, CORS, HTTPS.
-- Workflow inicial de CI (build + testes backend).
+- [x] Solução .NET (`SGIAA.Domain`, `SGIAA.Application`, `SGIAA.Infrastructure`, `SGIAA.Api`).
+- [x] Configuração de ambientes e `.env.example`.
+- [~] MySQL + migrations iniciais: identidade e auditoria criadas (migration `InitialCreate`); feriados/recessos pendentes.
+- [ ] Autenticação (login/senha) e autorização (RBAC) conforme ADR-002.
+- [~] Tratamento padronizado de erros; logging estruturado; auditoria base (entidade `AuditoriaEvento` criada; middleware/serviço pendentes).
+- [ ] Swagger/OpenAPI, health checks, CORS, HTTPS.
+- [x] Workflow inicial de CI (build + testes backend).
 
 ### Fase 2 — Cadastros de base
 - Usuários, perfis e permissões.
