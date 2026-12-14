@@ -149,7 +149,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Emenda ADR-001: provedor MySQL → MySql.EntityFrameworkCore 10.0.12.
 - [x] Inicializar Git e `.gitignore`.
 - [x] Criar árvore de diretórios da solução backend.
-- [x] Solução `SGIAA.slnx` com os 4 projetos e referências (build verde).
+- [x] Solução `SGIAA.sln` (formato clássico, compatível com VS 17.9) com os 4 projetos e referências (build verde).
 - [x] Criar documentação de apoio: arquitetura, API, dados, regras de negócio e implantação.
 - [x] Registrar ADR-003/004 (propostas) e ADR-005/006 (bloqueadas).
 
