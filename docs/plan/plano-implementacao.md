@@ -173,7 +173,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Entidades de domínio: turmas e períodos letivos opcionais.
 - [x] Entidades de domínio: feriados e recessos.
 - [x] Mapeamentos EF Core + migration `Fase2CadastrosBase`.
-- [~] Casos de uso, repositórios e controllers (CRUD): **Cursos, Instrutores, Módulos, Disciplinas, Ambientes, Turmas, Períodos Letivos e Feriados/Recessos concluídos** (padrão vertical slice). Pendentes: `DisciplinaSequencia`, recursos de ambiente (`Recurso`/`AmbienteRecurso`), detalhes do instrutor (qualificações, disponibilidade, aptidão) e CRUD de usuários/perfis.
+- [~] Casos de uso, repositórios e controllers (CRUD): **Cursos, Instrutores (incl. detalhes: formações, cursos, certificações, experiências, qualificações, disponibilidades e aptidões), Módulos, Disciplinas, Ambientes, Turmas, Períodos Letivos e Feriados/Recessos concluídos** (padrão vertical slice). Pendentes: `DisciplinaSequencia`, recursos de ambiente (`Recurso`/`AmbienteRecurso`) e CRUD de usuários/perfis.
 
 ### Fase 3 — Agenda básica
 - Programações e encontros individuais.
