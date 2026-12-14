@@ -161,10 +161,10 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Tratamento padronizado de erros (`GlobalExceptionHandler`); logging estruturado; auditoria base (`AuditoriaService`).
 - [x] Swagger/OpenAPI, health checks, CORS, HTTPS.
 - [x] Workflow inicial de CI (build + testes backend).
-- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 36 testes unitários verdes.
+- [x] Projetos de teste (`Domain`, `Application`, `Infrastructure`, `Api`) com 43 testes unitários verdes.
 
 ### Fase 2 — Cadastros de base
-- [~] Usuários, perfis e permissões (entidades e seed prontos; CRUD pendente).
+- [x] Usuários, perfis e permissões (entidades, seed e CRUD completos).
 - [x] Entidades de domínio: instrutores e qualificações (ADR-003 — tabelas especializadas).
 - [x] Entidades de domínio: disponibilidade semanal (dias + horários exatos).
 - [x] Entidades de domínio: cursos, módulos, disciplinas e sequência opcional.
@@ -173,7 +173,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Entidades de domínio: turmas e períodos letivos opcionais.
 - [x] Entidades de domínio: feriados e recessos.
 - [x] Mapeamentos EF Core + migration `Fase2CadastrosBase`.
-- [~] Casos de uso, repositórios e controllers (CRUD): **Cursos, Instrutores (incl. detalhes: formações, cursos, certificações, experiências, qualificações, disponibilidades e aptidões), Módulos, Disciplinas, DisciplinaSequencia, Ambientes (incl. recursos e vínculo N:N), Turmas, Períodos Letivos e Feriados/Recessos concluídos** (padrão vertical slice). Pendente: CRUD de usuários/perfis.
+- [x] Casos de uso, repositórios e controllers (CRUD): **todos os cadastros de base concluídos** — Cursos, Instrutores (incl. detalhes), Módulos, Disciplinas, DisciplinaSequencia, Ambientes (incl. recursos), Turmas, Períodos Letivos, Feriados/Recessos e Usuários/Perfis/Permissões (padrão vertical slice).
 
 ### Fase 3 — Agenda básica
 - Programações e encontros individuais.
