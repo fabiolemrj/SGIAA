@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/logo-512.png" alt="SGIAA" width="160">
+</p>
+
 # SGIAA — Sistema de Gestão de Instrutores e Agenda Acadêmica
 
 Sistema para administrar instrutores, qualificações, cursos, módulos, disciplinas, turmas, períodos letivos, ambientes e agenda acadêmica.
