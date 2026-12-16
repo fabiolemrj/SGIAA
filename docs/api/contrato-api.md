@@ -96,11 +96,18 @@ Operações que gerem múltiplas alterações separam:
 | `/api/v1/programacoes/{id}/recalcular-previa` | simular recálculo | coordenação/admin |
 | `/api/v1/agenda/reorganizacoes/previa` | simular reorganização | `CALENDARIO_REORGANIZAR_PERIODOS` |
 | `/api/v1/agenda/reorganizacoes/confirmar` | confirmar reorganização | `CALENDARIO_REORGANIZAR_PERIODOS` |
-| `/api/v1/emails/previa` | preparar prévia de e-mail | permissão de envio |
-| `/api/v1/emails/enviar` | confirmar envio manual | permissão de envio |
+| `/api/v1/emails/previa` | preparar prévia de e-mail | `EMAIL_ENVIAR` |
+| `/api/v1/emails/enviar` | confirmar envio manual | `EMAIL_ENVIAR` |
+| `/api/v1/emails` | consultar histórico de tentativas | `EMAIL_ENVIAR` |
 | `/api/v1/auditoria` | consultar auditoria | permissão de auditoria |
 
 > O agente deve ajustar os endpoints ao padrão efetivo da solução e registrar os contratos finais aqui, sem criar rotas redundantes.
+
+### 5.1 E-mail (implementado)
+
+- `POST /api/v1/emails/previa`: recebe `{ instrutorId, programacaoId, observacoes? }` e retorna a mensagem preparada com dados atuais da programação, e-mails cadastrados e `enderecoSugerido`.
+- `POST /api/v1/emails/enviar`: recebe `{ instrutorId, programacaoId, enderecoDestino, assunto, corpo, observacoes? }`; valida os dados, executa o envio via SMTP e registra a tentativa (sucesso ou falha) no histórico e na auditoria. Retorna `{ id, enviado, resultado, detalheFalha, dataHoraUtc }`.
+- `GET /api/v1/emails?instrutorId=&programacaoId=`: retorna o histórico de tentativas ordenado por data/hora decrescente, sem sobrescrever tentativas anteriores.
 
 ---
 

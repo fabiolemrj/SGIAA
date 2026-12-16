@@ -4,7 +4,7 @@
 
 # SGIAA — Sistema de Gestão de Instrutores e Agenda Acadêmica
 
-Sistema para administrar instrutores, qualificações, cursos, módulos, disciplinas, turmas, períodos letivos, ambientes e agenda acadêmica.
+Sistema para administrar instrutores, qualificações, cursos, módulos, disciplinas, turmas, períodos letivos, ambientes, agenda acadêmica e comunicação manual por e-mail.
 
 ## Documentação
 
@@ -43,7 +43,7 @@ src/backend/
 ## Requisitos
 
 - .NET SDK 10.0.405 (fixado em `global.json`)
-- Docker e Docker Compose (para o banco)
+- Docker e Docker Compose (para o banco ou stack completa)
 - Node.js 24 LTS e Angular CLI (necessários a partir da fase 6)
 
 ## Build e testes
@@ -53,12 +53,45 @@ dotnet build
 dotnet test
 ```
 
+Frontend:
+
+```powershell
+cd src/web/sgiaa-web
+npm ci
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+```
+
 ## Banco local
 
 ```powershell
 cp .env.example .env   # ajustar credenciais locais
 docker compose up -d mysql
 ```
+
+## Stack completa com Docker Compose
+
+```powershell
+cp .env.example .env   # ajustar credenciais locais
+docker compose up --build -d
+```
+
+- Web: `http://localhost:8080` (o Nginx encaminha `/api/` para a API)
+- API: `http://localhost:5116` (Swagger em `http://localhost:5116/swagger` em Development)
+- Health checks: `http://localhost:5116/health` e `http://localhost:8080/health`
+- MySQL: publicado somente em `127.0.0.1:${MYSQL_PORT:-3306}`, com volume persistente `mysql-data`
+
+Em `Development`, a API aplica migrations e executa o seed inicial. Para produção, definir
+`ASPNETCORE_ENVIRONMENT=Production` e aplicar migrations por estratégia controlada.
+
+O envio manual de e-mails usa as variáveis `SMTP__*`. Sem SMTP configurado, a tentativa é
+registrada como falha no histórico e pode ser reenviada após o ajuste da configuração.
+
+## Deploy
+
+O deploy automatizado publica as imagens no GHCR e atualiza um Docker host via SSH com aprovação
+por GitHub Environment (`homologacao`/`producao`). Consulte os secrets e pré-requisitos em
+`docs/deployment/implantacao.md` (§8) e acione por **Actions → deploy → Run workflow**.
 
 ## Convenções
 

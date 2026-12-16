@@ -181,7 +181,7 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Consultas e filtros combinados (curso, disciplina, instrutor, turma e período).
 - [x] Visualizações diária, semanal e mensal (via filtro de período na `/api/v1/agenda`).
 - [x] Alteração individual com registro de histórico.
-- [~] Situação e histórico por encontro (implementado; sem captura do usuário autenticado no histórico — pendência menor).
+- [x] Situação e histórico por encontro (captura do usuário autenticado no histórico).
 
 ### Fase 4 — Regras avançadas
 - [x] Validação centralizada de conflitos (`ScheduleConflictValidator`: instrutor ativo/apto/disponível e ambiente ativo/capacidade/ocupação, com intervalos semiabertos `[início, fim)`).
@@ -205,10 +205,11 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - Mobile .NET MAUI (MVVM): agenda e reorganização para coordenação; sem funções para instrutores; escopo mínimo conforme PT-06.
 
 ### Fase 7 — Comunicação e entrega
-- Prévia e envio manual de e-mail (Web) com histórico de tentativas.
-- Testes integrados; Docker Compose (backend, frontend, MySQL); health checks; volume persistente.
-- GitHub Actions completos (restore, build, testes, lint, artefatos, deploy com aprovação).
-- Documentação de deploy, backup e restore.
+- [x] Prévia e envio manual de e-mail (Web) com histórico de tentativas: `POST /api/v1/emails/previa`, `POST /api/v1/emails/enviar`, `GET /api/v1/emails`, SMTP parametrizado por ambiente, registro imutável em `email_envio` e auditoria `Comunicacao/EnvioEmail`.
+- [~] Testes integrados (backend, frontend e API cobertos por suítes unitárias; faltam testes de integração ponta a ponta).
+- [x] Docker Compose (backend, frontend, MySQL): Dockerfiles separados, rede interna, health checks (API, MySQL e Web), volume persistente e `.dockerignore`.
+- [~] GitHub Actions: restore, build, testes, validação Docker, artefatos de API/Web e deploy com aprovação (GHCR + SSH, `deploy.yml` + `deploy/scripts/deploy-remote.sh`) implementados; lint pendente de configuração de ferramenta no frontend.
+- [x] Documentação de deploy, backup e restore (procedimentos Docker Compose, validação e recuperação em `docs/deployment/implantacao.md`).
 
 ---
 

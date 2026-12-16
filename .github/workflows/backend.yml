@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build-test:
@@ -25,3 +26,13 @@ jobs:
 
       - name: Test
         run: dotnet test --configuration Release --no-build --verbosity normal
+
+      - name: Publish API
+        run: dotnet publish src/backend/SGIAA.Api/SGIAA.Api.csproj --configuration Release --no-restore --output artifacts/api /p:UseAppHost=false
+
+      - name: Upload API artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sgiaa-api
+          path: artifacts/api
+          if-no-files-found: error

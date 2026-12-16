@@ -65,6 +65,7 @@ Uma disciplina em turmas diferentes gera programações independentes.
 ### 2.7 E-mail e auditoria
 `email_envio`, `email_envio_tentativa` (se separar solicitação de tentativas), `auditoria_evento`.
 
+- Implementação atual: `email_envio` registra uma linha imutável por tentativa (inclusive falhas), com instrutor, programação/disciplina, usuário responsável, endereço, assunto, conteúdo, resultado e detalhe da falha; `programacao_id`, `disciplina_id` e `usuario_responsavel_id` são anuláveis com `ON DELETE SET NULL` para preservar o histórico.
 - Histórico de tentativa não pode ser sobrescrito por reenvio.
 - Auditoria: ator, data/hora, módulo, operação, identificador do registro, valores anteriores/novos, resultado e origem Web/Mobile.
 
