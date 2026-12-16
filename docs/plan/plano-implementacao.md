@@ -174,6 +174,8 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Entidades de domínio: feriados e recessos.
 - [x] Mapeamentos EF Core + migration `Fase2CadastrosBase`.
 - [x] Casos de uso, repositórios e controllers (CRUD): **todos os cadastros de base concluídos** — Cursos, Instrutores (incl. detalhes), Módulos, Disciplinas, DisciplinaSequencia, Ambientes (incl. recursos), Turmas, Períodos Letivos, Feriados/Recessos e Usuários/Perfis/Permissões (padrão vertical slice).
+- [x] Consulta de auditoria (`GET /api/v1/auditoria`): paginação, filtros, permissão `AUDITORIA_CONSULTAR` e testes de aplicação/API.
+- [x] Web: módulos de Usuários (CRUD, perfis) e Perfis e permissões (CRUD, vínculo de permissões) implementados.
 
 ### Fase 3 — Agenda básica
 - [x] Programações (curso, módulo, disciplina, turma, instrutor, ambiente, datas, dias da semana, horários).
@@ -201,14 +203,15 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] Auditoria detalhada (evento `Agenda/Reorganizar`).
 
 ### Fase 6 — Aplicações
-- Web Angular: login, cadastros, agenda, filtros, prévia/confirmação, histórico.
-- Mobile .NET MAUI (MVVM): agenda e reorganização para coordenação; sem funções para instrutores; escopo mínimo conforme PT-06.
+- [x] Web Angular: login, cadastros, agenda, calendário (dia/semana/mês), filtros, prévia/confirmação, histórico, usuários/perfis/permissões, auditoria, comunicação e tela **Sobre o SGIAA** (versão do frontend, direitos autorais e licença AGPL-3.0).
+- [x] Mobile .NET MAUI (MVVM, `src/mobile/SGIAA.Mobile`, solution própria `src/mobile/SGIAA.Mobile.sln`): login com JWT em armazenamento seguro, tela principal **Início** com saudação e atalhos, agenda com exibições **Calendário** (Mês/Semana/Dia) e **Lista**, filtros por curso/disciplina/instrutor/turma, detalhes do encontro com acesso à programação, programações e encontros, reorganização com prévia e confirmação sujeita a `CALENDARIO_REORGANIZAR_PERIODOS`, consultas somente leitura de instrutores e turmas; identidade visual com o logo do Web como ícone, splash e logo na interface; documentação em `docs/mobile/documentacao-mobile.md`; sem funções para instrutores e sem e-mail (pendências PF-04/PT-05). Build validado para Windows (`net10.0-windows10.0.19041.0`) e Android (`net10.0-android`); alvos de distribuição e pipeline permanecem sujeitos a PT-08, e cadastros adicionais a PT-06/PF-05.
 
 ### Fase 7 — Comunicação e entrega
 - [x] Prévia e envio manual de e-mail (Web) com histórico de tentativas: `POST /api/v1/emails/previa`, `POST /api/v1/emails/enviar`, `GET /api/v1/emails`, SMTP parametrizado por ambiente, registro imutável em `email_envio` e auditoria `Comunicacao/EnvioEmail`.
-- [~] Testes integrados (backend, frontend e API cobertos por suítes unitárias; faltam testes de integração ponta a ponta).
+- [x] Testes de integração da API (`WebApplicationFactory` + SQLite em memória cobrindo health check, login, autorização, auditoria, perfis e cursos); suítes unitárias mantidas.
+- [ ] Testes ponta a ponta com banco MySQL real / navegador (dependem de ambiente com Docker em execução).
 - [x] Docker Compose (backend, frontend, MySQL): Dockerfiles separados, rede interna, health checks (API, MySQL e Web), volume persistente e `.dockerignore`.
-- [~] GitHub Actions: restore, build, testes, validação Docker, artefatos de API/Web e deploy com aprovação (GHCR + SSH, `deploy.yml` + `deploy/scripts/deploy-remote.sh`) implementados; lint pendente de configuração de ferramenta no frontend.
+- [x] GitHub Actions: restore, build, testes, validação Docker, artefatos de API/Web e deploy com aprovação (GHCR + SSH, `deploy.yml` + `deploy/scripts/deploy-remote.sh`) implementados; lint do frontend configurado (ESLint + angular-eslint) e executado no CI.
 - [x] Documentação de deploy, backup e restore (procedimentos Docker Compose, validação e recuperação em `docs/deployment/implantacao.md`).
 
 ---

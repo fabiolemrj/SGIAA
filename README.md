@@ -16,6 +16,7 @@ Sistema para administrar instrutores, qualificações, cursos, módulos, discipl
 - **Modelo de dados:** `docs/database/modelo-dados.md`
 - **Regras de negócio consolidadas:** `docs/business-rules/regras-negocio.md`
 - **Implantação e ambientes:** `docs/deployment/implantacao.md`
+- **Mobile (.NET MAUI):** `docs/mobile/documentacao-mobile.md`
 - **ADRs:** `docs/adr/`
 
 ## Stack
@@ -58,9 +59,27 @@ Frontend:
 ```powershell
 cd src/web/sgiaa-web
 npm ci
+npm run lint
 npm run build
 npm test -- --watch=false --browsers=ChromeHeadless
 ```
+
+Mobile (.NET MAUI — Fase 6; escopo: tela inicial, agenda, programações/encontros, reorganização e consultas).
+O Mobile possui solution própria em `src/mobile/SGIAA.Mobile.sln`, separada da `SGIAA.sln`
+(backend + testes), para não acoplar o build multi-plataforma MAUI ao build do backend.
+O app usa o logo do Web (`assets/branding/logo-512.png`) como ícone e splash, e a tela
+**Início** apresenta saudação ao usuário e atalhos para os módulos:
+
+```powershell
+dotnet workload install maui-windows
+dotnet build src/mobile/SGIAA.Mobile.sln -f net10.0-windows10.0.19041.0
+dotnet build src/mobile/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Debug
+```
+
+A URL da API no Mobile é configurada em `src/mobile/SGIAA.Mobile/Services/ApiConfig.cs`
+(emulador Android usa `10.0.2.2`; Windows/iOS simulado usa `localhost`). Detalhes de telas,
+identidade visual e build em `docs/mobile/documentacao-mobile.md`. Alvos de distribuição
+e pipeline MAUI dependem da decisão PT-08.
 
 ## Banco local
 
@@ -83,6 +102,18 @@ docker compose up --build -d
 
 Em `Development`, a API aplica migrations e executa o seed inicial. Para produção, definir
 `ASPNETCORE_ENVIRONMENT=Production` e aplicar migrations por estratégia controlada.
+
+### Dados de exemplo
+
+Com o banco e a API em execução, o script `deploy/scripts/seed-demo.ps1` cria dados de
+demonstração em todas as tabelas (curso, módulos, disciplinas, instrutores e currículos,
+disponibilidades, aptidões, ambientes/recursos, turma, período letivo, feriado, programações
+com encontros gerados, usuários/perfis/permissões e tentativa de e-mail). É idempotente por
+nome/código e autentica com um usuário administrador:
+
+```powershell
+.\deploy\scripts\seed-demo.ps1 -Email admin@sgiaa.local -Senha trocar_em_ambiente_real
+```
 
 O envio manual de e-mails usa as variáveis `SMTP__*`. Sem SMTP configurado, a tentativa é
 registrada como falha no histórico e pode ser reenviada após o ajuste da configuração.

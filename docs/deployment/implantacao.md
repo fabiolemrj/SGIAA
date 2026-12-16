@@ -42,6 +42,7 @@ Implementação atual:
 - `deploy/docker/nginx.conf` — serve o SPA e encaminha `/api/` e `/health` para o serviço `api`.
 - `docker-compose.yml` — serviços `mysql`, `api` e `web`, dependências por health check, rede `sgiaa` e volume `mysql-data`.
 - A API expõe `/health` incluindo a verificação de conexão com o MySQL (`BancoDadosHealthCheck`).
+- A API expõe `GET /api/v1/sistema/informacoes` (público) com versão da API, ambiente, licença AGPL-3.0, direitos autorais e tecnologias, consumido pelas telas **Sobre o SGIAA** do Web e Mobile. Configurar por ambiente: `Sistema__DireitosAutorais__Titular`, `Sistema__DireitosAutorais__Ano` e `Sistema__RepositorioUrl` (URL de obtenção do código-fonte).
 - Em desenvolvimento, a API aplica migrations e seed ao iniciar; em produção, usar estratégia controlada de migrations.
 
 ---
@@ -56,6 +57,7 @@ Ver `.env.example`. Principais grupos:
 - `ASPNETCORE_ENVIRONMENT` — ambiente da API no Compose (`Development` para execução local).
 - `WEB_PORT` / `API_PORT` — portas publicadas localmente pelo Compose.
 - `Seed__AdminEmail` / `Seed__AdminPassword` — seed inicial em Development.
+- `Seed__AdditionalUsers__{n}__*` — usuários adicionais opcionais de seed em Development (`Nome`, `Email`, `Senha`, `Perfil`), idempotente por e-mail; o perfil pode ser `Administrador`, `Coordenação` ou `Consulta` (padrão `Consulta`). Também configurável por user-secrets da API (`dotnet user-secrets --project src/backend/SGIAA.Api set "Seed:AdditionalUsers:0:Email" ...`), nunca versionar credenciais reais.
 
 Nunca versionar `.env`; `.env` está no `.gitignore`.
 
@@ -78,10 +80,10 @@ Regras:
 - Não executar deploy de produção sem configuração explícita de ambiente, credenciais e aprovação.
 - Workflows implementados:
   - `.github/workflows/backend.yml` — restore, build, testes em Release, publish da API e upload do artefato `sgiaa-api`.
-  - `.github/workflows/frontend.yml` — `npm ci`, build de produção, testes Karma/ChromeHeadless e upload do artefato `sgiaa-web`.
+  - `.github/workflows/frontend.yml` — `npm ci`, lint (ESLint + angular-eslint), build de produção, testes Karma/ChromeHeadless e upload do artefato `sgiaa-web`.
   - `.github/workflows/docker.yml` — validação do Compose e build das imagens de backend e frontend.
   - `.github/workflows/deploy.yml` — build/push das imagens para o GHCR e deploy por SSH em Docker host com aprovação via GitHub Environment (ver §8).
-- O build MAUI permanece pendente da decisão PT-08; o deploy usa a estratégia definida na §8.
+- O projeto Mobile `.NET MAUI` está em `src/mobile/SGIAA.Mobile`, com solution própria em `src/mobile/SGIAA.Mobile.sln` (separada da `SGIAA.sln` para não quebrar o build multi-plataforma do backend); usa o logo do Web como ícone/splash e possui tela principal **Início**. Build local validado para Windows com `dotnet build src/mobile/SGIAA.Mobile.sln -f net10.0-windows10.0.19041.0` e para Android com `dotnet build src/mobile/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Debug` (APKs em `src/mobile/SGIAA.Mobile/bin/Debug/net10.0-android/`). Detalhes em `docs/mobile/documentacao-mobile.md`. O pipeline MAUI permanece pendente da decisão PT-08; o deploy usa a estratégia definida na §8.
 
 ---
 

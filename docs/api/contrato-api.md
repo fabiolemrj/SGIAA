@@ -109,6 +109,24 @@ Operações que gerem múltiplas alterações separam:
 - `POST /api/v1/emails/enviar`: recebe `{ instrutorId, programacaoId, enderecoDestino, assunto, corpo, observacoes? }`; valida os dados, executa o envio via SMTP e registra a tentativa (sucesso ou falha) no histórico e na auditoria. Retorna `{ id, enviado, resultado, detalheFalha, dataHoraUtc }`.
 - `GET /api/v1/emails?instrutorId=&programacaoId=`: retorna o histórico de tentativas ordenado por data/hora decrescente, sem sobrescrever tentativas anteriores.
 
+### 5.2 Auditoria (implementado)
+
+- `GET /api/v1/auditoria`: consulta paginada dos eventos de auditoria. Exige a permissão `AUDITORIA_CONSULTAR`.
+  - Filtros (query): `modulo`, `operacao`, `usuarioId`, `entidade`, `registroId`, `resultado`, `origem` (`1` = Web, `2` = Mobile), `dataInicio` e `dataFim` (UTC, ISO 8601), `pagina` (padrão `1`) e `tamanhoPagina` (padrão `20`, máximo `100`).
+  - Resposta: `{ itens, pagina, tamanhoPagina, totalItens, totalPaginas }`, ordenada por `dataHoraUtc` e `id` decrescentes.
+  - Regras: período invertido (`dataInicio > dataFim`) retorna `400`; valores inválidos de `pagina`/`tamanhoPagina` usam padrões; `tamanhoPagina` é limitado a `100`.
+  - Cada item retorna `id`, `usuarioId`, `dataHoraUtc`, `modulo`, `operacao`, `entidade`, `registroId`, `valoresAnteriores`, `valoresNovos`, `resultado`, `origem` e `correlacaoId`.
+
+### 5.3 Sistema (implementado)
+
+- `GET /api/v1/sistema/informacoes`: endpoint público (`[AllowAnonymous]`) para a tela “Sobre o SGIAA”. Não retorna segredos, connection strings, variáveis SMTP/JWT ou caminhos internos.
+  - Resposta: `{ nome, descricao, versaoApi, ambiente, licenca, direitosAutorais, repositorioUrl, tecnologias }`.
+  - `licenca`: `{ nome, identificador, url, resumo }` — atualmente `GNU Affero General Public License v3.0` (`AGPL-3.0`).
+  - `direitosAutorais`: `{ titular, ano, texto }`.
+  - `tecnologias`: lista `{ nome, versao }`.
+  - Configuração opcional por ambiente: `Sistema:DireitosAutorais:Titular`, `Sistema:DireitosAutorais:Ano` e `Sistema:RepositorioUrl` (URL para obtenção do código-fonte, conforme AGPL). Padrão atual: titular **Fabio Leite**, ano 2026; sem configuração o ano usa o ano corrente.
+  - A versão da API é obtida do assembly (`Version`/`InformationalVersion`).
+
 ---
 
 ## 6. Autorização
