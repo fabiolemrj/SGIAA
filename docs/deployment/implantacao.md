@@ -201,3 +201,9 @@ Opcionalmente, definir a variável de environment `DEPLOY_URL` (ex.: `https://sg
 ### 8.4 Rollback
 
 Para voltar a uma versão anterior, executar o workflow novamente informando a tag de imagem anterior no campo `tag`; nesse modo o workflow não reconstrói imagens, apenas reimplanta a tag existente. O script não executa migrations de rollback automaticamente; restaurar o banco pelo procedimento da §5 quando necessário.
+
+---
+
+## 9. Alternativa: implantação no Render
+
+O plano de implantação personalizada no Render (Blueprint com MySQL privado, API .NET e Web Angular/Nginx, incluindo adaptações de caminhos, variáveis, migrations, bootstrap do admin e backups) está em [`docs/deployment/render.md`](./render.md).
