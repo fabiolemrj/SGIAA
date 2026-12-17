@@ -16,6 +16,7 @@ Sistema para administrar instrutores, qualificações, cursos, módulos, discipl
 - **Modelo de dados:** `docs/database/modelo-dados.md`
 - **Regras de negócio consolidadas:** `docs/business-rules/regras-negocio.md`
 - **Implantação e ambientes:** `docs/deployment/implantacao.md`
+- **Render — arquitetura gratuita (Static Site + API Free + MySQL externo):** `docs/deployment/render-free.md`
 - **Mobile (.NET MAUI):** `docs/mobile/documentacao-mobile.md`
 - **Manual do Usuário (Web e Mobile):** `docs/manual/README.md` (índice em `docs/manual/sumario.md`, publicado conforme `docs/manual/publicacao.md`)
 - **ADRs:** `docs/adr/`
@@ -125,9 +126,9 @@ O deploy automatizado publica as imagens no GHCR e atualiza um Docker host via S
 por GitHub Environment (`homologacao`/`producao`). Consulte os secrets e pré-requisitos em
 `docs/deployment/implantacao.md` (§8) e acione por **Actions → deploy → Run workflow**.
 
-Para implantação no Render via Blueprint, consulte `docs/deployment/render.md`. Para criação
-manual dos serviços no painel do Render (GitHub + Dockerfile por projeto), consulte
-`docs/deployment/render-manual.md`.
+Para implantação gratuita no Render sem Blueprint, consulte `docs/deployment/render-free.md`.
+A implantação por Blueprint e a criação manual de serviços Docker continuam documentadas em
+`docs/deployment/render.md` e `docs/deployment/render-manual.md`.
 
 ## Convenções
 
