@@ -6,6 +6,13 @@
 
 Sistema para administrar instrutores, qualificações, cursos, módulos, disciplinas, turmas, períodos letivos, ambientes, agenda acadêmica e comunicação manual por e-mail.
 
+> **Repositórios separados:** o desenvolvimento dos componentes continua nos repositórios próprios:
+> - Backend: <https://github.com/fabiolemrj/sgiaa-api>
+> - Frontend Web: <https://github.com/fabiolemrj/sgiaa-web>
+> - Mobile: <https://github.com/fabiolemrj/sgiaa-mobile>
+>
+> Este repositório é mantido como versão de referência (monolito legado), com a documentação e o manual do usuário.
+
 ## Documentação
 
 - **Funcional (fonte de verdade das regras de negócio):** `docs/functional/documentacao-funcional-1.4.md`
