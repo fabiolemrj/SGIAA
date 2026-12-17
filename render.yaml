@@ -25,7 +25,7 @@ services:
     runtime: docker
     region: ohio
     plan: 1c-2g
-    dockerfilePath: ./deploy/docker/backend.Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
     preDeployCommand: dotnet SGIAA.Api.dll migrate

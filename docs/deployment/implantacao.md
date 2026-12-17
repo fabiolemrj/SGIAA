@@ -37,7 +37,7 @@ Requisitos:
 - Não armazenar dados persistentes apenas na camada efêmera.
 
 Implementação atual:
-- `deploy/docker/backend.Dockerfile` — build multi-stage .NET 10 e runtime não-root (`app`), com health check em `/health`.
+- `Dockerfile` (raiz da solution) — build multi-stage .NET 10 e runtime não-root (`app`), com health check em `/health`.
 - `deploy/docker/frontend.Dockerfile` — build Angular 20 com Node 24 e Nginx sem privilégio (`nginx-unprivileged`).
 - `deploy/docker/nginx.conf` — serve o SPA e encaminha `/api/` e `/health` para o serviço `api`.
 - `docker-compose.yml` — serviços `mysql`, `api` e `web`, dependências por health check, rede `sgiaa` e volume `mysql-data`.

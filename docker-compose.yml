@@ -25,7 +25,7 @@ services:
     image: ${SGIAA_API_IMAGE:-sgiaa-api:local}
     build:
       context: .
-      dockerfile: deploy/docker/backend.Dockerfile
+      dockerfile: Dockerfile
     container_name: sgiaa-api
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
