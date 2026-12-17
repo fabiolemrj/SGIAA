@@ -37,9 +37,10 @@ Requisitos:
 - Não armazenar dados persistentes apenas na camada efêmera.
 
 Implementação atual:
-- `Dockerfile` (raiz da solution) — build multi-stage .NET 10 e runtime não-root (`app`), com health check em `/health`.
+- `Dockerfile` (raiz, cópia de `deploy/docker/backend.Dockerfile`) / `deploy/docker/backend.Dockerfile` — build multi-stage .NET 10 e runtime não-root (`app`), com health check em `/health`; `deploy/docker/backend-entrypoint.sh` respeita `PORT` (padrão `8080`). A cópia na raiz atende ao Render.
 - `deploy/docker/frontend.Dockerfile` — build Angular 20 com Node 24 e Nginx sem privilégio (`nginx-unprivileged`).
 - `deploy/docker/nginx.conf` — serve o SPA e encaminha `/api/` e `/health` para o serviço `api`.
+- `deploy/docker/backend-entrypoint.sh`, `deploy/docker/mysql.Dockerfile`, `deploy/docker/frontend.render.Dockerfile` e `deploy/docker/nginx.render.conf` — configuração Docker para implantação no Render.
 - `docker-compose.yml` — serviços `mysql`, `api` e `web`, dependências por health check, rede `sgiaa` e volume `mysql-data`.
 - A API expõe `/health` incluindo a verificação de conexão com o MySQL (`BancoDadosHealthCheck`).
 - A API expõe `GET /api/v1/sistema/informacoes` (público) com versão da API, ambiente, licença AGPL-3.0, direitos autorais e tecnologias, consumido pelas telas **Sobre o SGIAA** do Web e Mobile. Configurar por ambiente: `Sistema__DireitosAutorais__Titular`, `Sistema__DireitosAutorais__Ano` e `Sistema__RepositorioUrl` (URL de obtenção do código-fonte).
@@ -207,3 +208,5 @@ Para voltar a uma versão anterior, executar o workflow novamente informando a t
 ## 9. Alternativa: implantação no Render
 
 O plano de implantação personalizada no Render (Blueprint com MySQL privado, API .NET e Web Angular/Nginx, incluindo adaptações de caminhos, variáveis, migrations, bootstrap do admin e backups) está em [`docs/deployment/render.md`](./render.md).
+
+Para criar os três serviços **manualmente** no painel do Render (repositório GitHub + Dockerfile por projeto, sem Blueprint), consulte [`docs/deployment/render-manual.md`](./render-manual.md).

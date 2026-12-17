@@ -1,0 +1,8 @@
+host: mysql.agiliummanager.com.br
+usuario: agiliummanager
+senha: abc123456
+
+----Usuario
+agiliumman_add1
+senha: abc123456
+anna_02_jwt_apekjeAEJD-WWWke3wwd

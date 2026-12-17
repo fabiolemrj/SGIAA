@@ -1,10 +1,10 @@
 # Plano de implantação personalizada — Render
 
-**Versão:** 0.2 (implementado)
+**Versão:** 0.3 (implementado)
 **Data:** 2026-12-17
 **Base:** kit de implantação Render fornecido (Angular + .NET Web API + MySQL) + padrão atual do SGIAA (`docs/deployment/implantacao.md`, ADR-001, `deploy/docker/*`, `.env.example`).
 
-Este plano define o deploy do SGIAA no **Render** usando Blueprint (`render.yaml`). O princípio é **não alterar o que já existe e está correto**: reaproveitar os Dockerfiles, a porta 8080, os nomes de variáveis, a imagem `mysql:8.4` e o endpoint `/health` atuais. Só são criados os arquivos que **ainda não existem** especificamente para o Render.
+Este plano define o deploy do SGIAA no **Render** usando Blueprint (`render.yaml`). Para criar os serviços **manualmente** no painel do Render (sem Blueprint), consulte [`docs/deployment/render-manual.md`](./render-manual.md). Os dois caminhos compartilham os mesmos Dockerfiles e o mesmo comportamento de porta (`PORT` do Render, padrão `10000`; `8080` quando `PORT` não é definida).
 
 ---
 
@@ -14,13 +14,12 @@ Este plano define o deploy do SGIAA no **Render** usando Blueprint (`render.yaml
 
 | Item existente | Como é usado no Render |
 |---|---|
-| `Dockerfile` (raiz da solution) | Usado diretamente no `sgiaa-api` (`dockerfilePath: ./Dockerfile`). Fica na raiz para atender ao Render; já compila os 4 projetos, publica `SGIAA.Api`, roda como não-root, escuta `0.0.0.0:8080` e tem health check em `/health`. |
-| `deploy/docker/frontend.Dockerfile` (etapa de build) | A mesma receita (Node 24 + Angular 20 + Nginx unprivileged) serve de base para o Dockerfile Render do Web — apenas a cópia do `nginx.conf` muda para o arquivo Render. |
+| `Dockerfile` (raiz) / `deploy/docker/backend.Dockerfile` | O `sgiaa-api` usa a cópia na raiz (`dockerfilePath: ./Dockerfile`), pois o Render busca o Dockerfile na raiz do repositório. Compila os 4 projetos, publica `SGIAA.Api`, roda como não-root, escuta na porta de `PORT` (padrão local `8080`) e tem health check em `/health`. |
+| `deploy/docker/frontend.Dockerfile` (etapa de build) | A mesma receita (Node 24 + Angular 20 + Nginx unprivileged) serve de base para o Dockerfile Render do Web — muda a cópia do `nginx.conf` para o template Render. |
 | `deploy/docker/nginx.conf` (estrutura) | Mantida a lógica: proxy `/api/` para a API na mesma rede, `/health` encaminhado, SPA fallback e `no-cache` no `index.html`. |
-| Porta **8080** | Mantida nos containers atuais; o Render permite sobrescrever `PORT` (padrão 10000), então os serviços usam `PORT=8080` — sem mexer nos Dockerfiles. |
 | `environment.prod.ts` (`apiUrl: '/api/v1'`) | Já é relativo; funciona com o proxy do Nginx no Render sem alteração no Angular. |
 | Nomes de variáveis | Mantidos `ConnectionStrings__SgiaaDb`, `Jwt__*`, `Cors__Origins__0`, `SMTP__*`, `Sistema__*`, `MYSQL_*` — **não** adotar `ConnectionStrings__DefaultConnection` do kit. |
-| Imagem oficial `mysql:8.4` | Mesma imagem do `docker-compose.yml`; no Render o serviço privado usa `runtime: image` com `docker.io/library/mysql:8.4` — não é necessária nova imagem/Dockerfile de MySQL. |
+| Imagem oficial `mysql:8.4` | Mesma imagem do `docker-compose.yml`; no Render o serviço privado usa `runtime: image` com `docker.io/library/mysql:8.4`. `deploy/docker/mysql.Dockerfile` existe apenas para o caminho manual via Dockerfile. |
 | `GET /health` | Já existe e testa a conexão com o MySQL; usado como `healthCheckPath` da API. |
 | `.dockerignore` | Reutilizado como está (já exclui `.env`, `docs`, `tests`, `bin`, `obj`, `node_modules`, `dist`). |
 | `.github/workflows/deploy.yml` (GHCR + SSH) | Permanece intacto como opção/legado; o Render entra como deploy adicional via Blueprint. |
@@ -30,12 +29,13 @@ Este plano define o deploy do SGIAA no **Render** usando Blueprint (`render.yaml
 
 | Arquivo | Situação | Motivo |
 |---|---|---|
-| `render.yaml` (raiz) | Criado | Blueprint do Render. |
-| `deploy/docker/nginx.render.conf` | Criado | O `nginx.conf` atual é específico do Docker Compose (`resolver 127.0.0.11` e upstream `api:8080`). No Render, o upstream é o serviço privado `sgiaa-api:8080` (resolução estática na inicialização) e não há o DNS embutido do Compose. |
-| `deploy/docker/frontend.render.Dockerfile` | Criado | Espelha o `frontend.Dockerfile` atual, copiando `nginx.render.conf` em vez de `nginx.conf`. Mantém o Dockerfile atual intacto para Compose/CI. |
+| `render.yaml` (raiz) | Criado/ajustado | Blueprint do Render; usa `PORT` padrão do Render (`10000`) em API e Web. |
+| `deploy/docker/nginx.render.conf` | Criado/ajustado | Template Nginx com `listen ${PORT}` e proxy para `http://${API_HOST}:${API_PORT}` (padrões `sgiaa-api:10000`). No Compose, `nginx.conf` continua específico (`resolver 127.0.0.11` e upstream `api:8080`). |
+| `deploy/docker/frontend.render.Dockerfile` | Criado/ajustado | Espelha o `frontend.Dockerfile`, copiando `nginx.render.conf` como template em `/etc/nginx/templates/` e definindo `PORT`, `API_HOST` e `API_PORT`. |
+| `deploy/docker/backend-entrypoint.sh` + `deploy/docker/backend.Dockerfile` + `Dockerfile` (raiz) | Ajustado | Entrypoint escuta em `PORT` (padrão `8080`) e repassa argumentos para comandos como `migrate`; health check acompanha `PORT`. O `Dockerfile` da raiz é uma cópia espelhada do backend. |
+| `deploy/docker/mysql.Dockerfile` | Criado | Encapsula `mysql:8.4` para permitir a criação manual do Private Service via Git Provider + Dockerfile. |
+| `docs/deployment/render-manual.md` | Criado | Plano e passo a passo de implantação manual por serviço no painel do Render. |
 | `src/backend/SGIAA.Api/Program.cs` | Ajustado (somente adição) | Novo comando operacional `dotnet SGIAA.Api.dll migrate [--seed]` para migration controlada e bootstrap do admin, sem alterar o comportamento de startup existente. |
-
-> Não é criado Dockerfile de MySQL (usa-se a imagem oficial 8.4) nem Dockerfile novo de API: foi criada uma cópia do Dockerfile do backend na raiz da solution (`Dockerfile`), pois o Render usa o Dockerfile na raiz do repositório como padrão. O original permanece em `deploy/docker/backend.Dockerfile`.
 
 ---
 
@@ -44,13 +44,13 @@ Este plano define o deploy do SGIAA no **Render** usando Blueprint (`render.yaml
 | Serviço Render | Type | Runtime / origem | Porta / exposição | Função |
 |---|---|---|---|---|
 | `sgiaa-mysql` | `pserv` | `runtime: image` → `docker.io/library/mysql:8.4` | 3306 somente rede privada | Banco com disco persistente em `/var/lib/mysql` |
-| `sgiaa-api` | `web` | `runtime: docker` → `Dockerfile` (raiz) | 8080 (HTTPS público Render + rede privada) | API .NET 10, consumida pelo Nginx e pelo MAUI |
-| `sgiaa-web` | `web` | `runtime: docker` → `deploy/docker/frontend.render.Dockerfile` | 8080 (HTTPS público Render) | Angular + Nginx com proxy `/api/` → `sgiaa-api:8080` |
+| `sgiaa-api` | `web` | `runtime: docker` → `Dockerfile` (raiz) | `${PORT}` (Render: `10000`; HTTPS público + rede privada) | API .NET 10, consumida pelo Nginx e pelo MAUI |
+| `sgiaa-web` | `web` | `runtime: docker` → `deploy/docker/frontend.render.Dockerfile` | `${PORT}` (Render: `10000`; HTTPS público) | Angular + Nginx com proxy `/api/` → `sgiaa-api:${API_PORT}` |
 
 ```text
-Navegador/Mobile ──HTTPS──► sgiaa-web (Nginx :8080)
+Navegador/Mobile ──HTTPS──► sgiaa-web (Nginx :$PORT)
                               ├── arquivos estáticos do Angular (/)
-                              └── /api/* ──HTTP privado──► sgiaa-api:8080 ──► sgiaa-mysql:3306
+                              └── /api/* ──HTTP privado──► sgiaa-api:$API_PORT ──► sgiaa-mysql:3306
 App .NET MAUI ───────────HTTPS────────────────────────► https://sgiaa-api.onrender.com
 ```
 
@@ -99,8 +99,6 @@ services:
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
-      - key: PORT
-        value: "8080"
       - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
         value: "true"
       - key: ConnectionStrings__SgiaaDb
@@ -136,14 +134,11 @@ services:
     dockerfilePath: ./deploy/docker/frontend.render.Dockerfile
     dockerContext: .
     healthCheckPath: /
-    envVars:
-      - key: PORT
-        value: "8080"
 ```
 
 Observações:
-- **API:** o `Dockerfile` (raiz) já traz `ENV ASPNETCORE_URLS=http://+:8080`, `EXPOSE 8080`, `USER app` e `HEALTHCHECK` em `localhost:8080/health`; nada precisa mudar. `PORT=8080` informa ao Render a porta de roteamento (o padrão do Render é 10000, e ele permite sobrescrever `PORT`).
-- **Web:** o Dockerfile Render mantém `listen 8080` e `PORT=8080`.
+- **API:** o `Dockerfile` (raiz) é cópia de `deploy/docker/backend.Dockerfile` e usa `deploy/docker/backend-entrypoint.sh`, que escuta em `http://+:${PORT:-8080}`; o `HEALTHCHECK` usa `localhost:${PORT:-8080}/health`. Sem `PORT` explícita no Blueprint, vale o padrão do Render (`10000`). `USER app` e `EXPOSE 8080` permanecem.
+- **Web:** o Dockerfile Render processa `nginx.render.conf` como template; `listen ${PORT}` (Render: `10000`) e o proxy aponta para `http://${API_HOST}:${API_PORT}` (padrões `sgiaa-api:10000`).
 - **MySQL:** imagem oficial 8.4 (ADR-001) sem Dockerfile próprio; credenciais apenas como segredos (`sync: false`). O Render não publica porta de `pserv`.
 - **Planos:** `1c-2g`/`0.5c-512mb` como ponto de partida; confirmar os planos vigentes no catálogo do Render antes de aplicar.
 - **CORS:** ajustar `Cors__Origins__0` para o domínio final do Web; evitar depender do fallback `AllowAnyOrigin`.
@@ -161,16 +156,14 @@ Mesma estrutura do `deploy/docker/nginx.conf`, com apenas o que depende do Rende
 
 ```nginx
 server {
-    listen 8080;
+    listen ${PORT};
     server_name _;
 
     root /usr/share/nginx/html;
     index index.html;
 
-    set $api_upstream http://sgiaa-api:8080;
-
     location /api/ {
-        proxy_pass $api_upstream;
+        proxy_pass http://${API_HOST}:${API_PORT};
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -179,7 +172,7 @@ server {
     }
 
     location = /health {
-        proxy_pass $api_upstream/health;
+        proxy_pass http://${API_HOST}:${API_PORT}/health;
     }
 
     location = /index.html {
@@ -192,7 +185,7 @@ server {
 }
 ```
 
-Diferenças em relação ao `nginx.conf` atual: **removido** o `resolver 127.0.0.11` (DNS do Docker Compose) e o upstream passa de `http://api:8080` para `http://sgiaa-api:8080` (nome do serviço privado do Render). O restante permanece igual.
+Diferenças em relação ao `nginx.conf` atual: **removido** o `resolver 127.0.0.11` (DNS do Docker Compose), a porta e o upstream passam a vir de variáveis (`PORT`, `API_HOST`, `API_PORT`, com padrões `8080`, `sgiaa-api`, `10000`) e o arquivo é processado como template Nginx (`envsubst`). O restante permanece igual.
 
 > Nota: o Nginx resolve `sgiaa-api` na inicialização. Os serviços precisam estar na mesma região/rede privada do Render; validar o comportamento com a API em cold start.
 
@@ -213,13 +206,17 @@ WORKDIR /src/src/web/sgiaa-web
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+ENV PORT=8080 \
+    API_HOST=sgiaa-api \
+    API_PORT=10000
+
 COPY --from=build /src/src/web/sgiaa-web/dist/sgiaa-web/browser /usr/share/nginx/html
-COPY deploy/docker/nginx.render.conf /etc/nginx/conf.d/default.conf
+COPY deploy/docker/nginx.render.conf /etc/nginx/templates/default.conf.template
 
 EXPOSE 8080
 ```
 
-**O que não muda:** `frontend.Dockerfile`, `nginx.conf`, `deploy/docker/backend.Dockerfile` e `deploy/docker/frontend.render.Dockerfile` permanecem como estão. A única mudança de estrutura no backend é a cópia do Dockerfile na raiz (`Dockerfile`), referenciada por `render.yaml`, `docker-compose.yml` e pelo workflow `deploy.yml`.
+**O que não muda:** `frontend.Dockerfile`, `nginx.conf`, `deploy/docker/backend.Dockerfile`, `docker-compose.yml` e `.github/workflows/*` permanecem como estão. `backend.Dockerfile` ganhou o entrypoint para respeitar `PORT` (compatível com Compose/CI) e sua cópia `Dockerfile` na raiz é usada pelo Render, Compose e workflow `deploy.yml`.
 
 ---
 
@@ -283,7 +280,7 @@ Validação local já realizada: `dotnet SGIAA.Api.dll migrate` executado com `A
 | Fase | Entregável | Critério de conclusão |
 |---|---|---|
 | 1. Decisões | Região, nomes, planos, domínio, responsáveis | Registrado e acessos ao Render disponíveis |
-| 2. Arquivos Render | `render.yaml`, `Dockerfile` (raiz), `deploy/docker/nginx.render.conf`, `deploy/docker/frontend.render.Dockerfile` | Build local das imagens Render OK |
+| 2. Arquivos Render | `render.yaml`, `Dockerfile` (raiz), `deploy/docker/nginx.render.conf`, `deploy/docker/frontend.render.Dockerfile`, `deploy/docker/mysql.Dockerfile`, `deploy/docker/backend-entrypoint.sh`, `docs/deployment/render-manual.md` | Build local das imagens Render OK |
 | 3. Migration/seed | Job/estratégia de migration e bootstrap do admin | Migrations aplicadas e admin criado em homologação |
 | 4. Homologação | Blueprint criado; segredos preenchidos | `/health` da API 200; Web 200; `/api/v1` via proxy; login OK |
 | 5. Produção | CORS real, SMTP, `Sistema__*`, backup externo | Checklist §9 100% |
@@ -313,6 +310,7 @@ Validação local já realizada: `dotnet SGIAA.Api.dll migrate` executado com `A
 ## 10. Referências
 
 - Kit de implantação Render fornecido (fora do repositório).
+- [`docs/deployment/render-manual.md`](./render-manual.md) — implantação manual por serviço no painel do Render (GitHub + Dockerfile), sem Blueprint.
 - `docs/deployment/implantacao.md` — ambientes, variáveis, backup e deploy atual (GHCR/SSH).
 - ADR-001 — matriz de versões (MySQL 8.4 LTS, .NET 10, Node 24).
 - `deploy/docker/*`, `.env.example`, `src/web/sgiaa-web/src/environments/environment.prod.ts`.
