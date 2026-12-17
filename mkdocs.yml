@@ -1,0 +1,77 @@
+site_name: Manual do Usuário — SGIAA
+site_description: Manual do usuário dos módulos Web e Mobile do SGIAA
+site_url: https://fabiolemrj.github.io/SGIAA/
+repo_url: https://github.com/fabiolemrj/SGIAA
+repo_name: fabiolemrj/SGIAA
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+
+not_in_nav: |
+  /adr/**
+  /api/**
+  /architecture/**
+  /business-rules/**
+  /database/**
+  /deployment/**
+  /functional/**
+  /mobile/**
+  /plan/**
+  /techinical/**
+
+nav:
+  - Início: index.md
+  - Manual do Usuário:
+      - Introdução: manual/README.md
+      - Sumário: manual/sumario.md
+  - Comum:
+      - Primeiro acesso e sessão: manual/comum/primeiro-acesso.md
+      - Perfis e permissões: manual/comum/permissoes.md
+      - Glossário: manual/comum/glossario.md
+      - Problemas comuns: manual/comum/problemas-comuns.md
+      - Perguntas frequentes: manual/comum/faq.md
+  - Frontend Web:
+      - Visão geral: manual/web/visao-geral-web.md
+      - Início: manual/web/inicio.md
+      - Instrutores: manual/web/instrutores.md
+      - Cursos: manual/web/cursos.md
+      - Módulos: manual/web/modulos.md
+      - Disciplinas: manual/web/disciplinas.md
+      - Ambientes: manual/web/ambientes.md
+      - Turmas: manual/web/turmas.md
+      - Períodos Letivos: manual/web/periodos-letivos.md
+      - Feriados/Recessos: manual/web/feriados-recessos.md
+      - Programações: manual/web/programacoes.md
+      - Agenda: manual/web/agenda.md
+      - Reorganização: manual/web/reorganizacao.md
+      - Usuários e permissões: manual/web/usuarios.md
+      - Auditoria: manual/web/auditoria.md
+      - Comunicação: manual/web/comunicacao.md
+      - Sobre: manual/web/sobre.md
+  - Mobile:
+      - Visão geral: manual/mobile/visao-geral-mobile.md
+      - Login e Início: manual/mobile/login-e-inicio.md
+      - Agenda: manual/mobile/agenda.md
+      - Programações: manual/mobile/programacoes.md
+      - Consulta de cadastros: manual/mobile/cadastros-consulta.md
+      - Sobre e licença: manual/mobile/sobre-e-licenca.md
+      - Solução de problemas: manual/mobile/solucao-problemas.md
+  - Governança:
+      - Matriz de rastreabilidade: manual/matriz-rastreabilidade.md
+      - Publicação e manutenção: manual/publicacao.md
+      - Padrão de capturas: manual/assets/README.md
+      - Checklist de capturas: manual/assets/checklist-capturas.md
+      - Template de seção: manual/_template-secao.md

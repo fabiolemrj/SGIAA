@@ -17,6 +17,7 @@ Sistema para administrar instrutores, qualificações, cursos, módulos, discipl
 - **Regras de negócio consolidadas:** `docs/business-rules/regras-negocio.md`
 - **Implantação e ambientes:** `docs/deployment/implantacao.md`
 - **Mobile (.NET MAUI):** `docs/mobile/documentacao-mobile.md`
+- **Manual do Usuário (Web e Mobile):** `docs/manual/README.md` (índice em `docs/manual/sumario.md`, publicado conforme `docs/manual/publicacao.md`)
 - **ADRs:** `docs/adr/`
 
 ## Stack
