@@ -125,6 +125,10 @@ O deploy automatizado publica as imagens no GHCR e atualiza um Docker host via S
 por GitHub Environment (`homologacao`/`producao`). Consulte os secrets e pré-requisitos em
 `docs/deployment/implantacao.md` (§8) e acione por **Actions → deploy → Run workflow**.
 
+Para implantação no Render via Blueprint, consulte `docs/deployment/render.md`. Para criação
+manual dos serviços no painel do Render (GitHub + Dockerfile por projeto), consulte
+`docs/deployment/render-manual.md`.
+
 ## Convenções
 
 - Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `build:`, `ci:`, `chore:`).
