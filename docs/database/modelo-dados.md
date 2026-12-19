@@ -45,10 +45,13 @@ Regras: senhas somente hash seguro; tokens/credenciais fora de logs; permissões
 - Capacidade máxima numérica, validada contra a quantidade de alunos da turma quando o ambiente for informado.
 
 ### 2.5 Turmas e períodos
-`turma`, `periodo_letivo` (opcional), associação turma × período.
+`turma`, `turma_ocorrencia`, `periodo_letivo` (opcional), associação turma × período.
 
 - Turma armazena quantidade de alunos (sem cadastro individual na v1).
 - Funcionamento da agenda não depende de períodos cadastrados.
+- `turma_ocorrencia`: sublista 1:N de ocorrências da turma, com `turma_id` (FK obrigatória, `ON DELETE CASCADE`), `tipo` (`1..5`), `data_ocorrencia` (`date`), `descricao` (`varchar(2000)`), `pontuacao` (inteiro opcional, 0–10) e `instrutor_id` (FK opcional, `ON DELETE SET NULL`). Índice `(turma_id, data_ocorrencia, id)` para a listagem ordenada; índice em `instrutor_id`.
+- Tipos de ocorrência: Problema (1), Deficiência (2), Caso de sucesso (3), Observação de participante (4) e Pontuação do instrutor (5).
+- Migração `Fase9TurmaOcorrencias` cria a tabela e os índices.
 
 ### 2.6 Agenda
 `programacao`, `programacao_disciplina` (ou estrutura equivalente), `encontro`, `encontro_historico`, `feriado_recesso`, `reorganizacao_calendario` (ou registro de operação equivalente).

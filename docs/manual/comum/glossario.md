@@ -2,7 +2,7 @@
 
 **Status:** Em elaboração
 **Plataforma:** Web e Mobile
-**Versão do manual:** 0.3
+**Versão do manual:** 0.4
 **Última revisão:** 19/12/2026
 
 Termos usados na interface e no manual, em ordem alfabética.
@@ -99,6 +99,11 @@ Aplicativo **.NET MAUI** do SGIAA, com versão simplificada para coordenação e
 
 **Módulo**
 Agrupamento de disciplinas dentro de um curso, com ordem e situação. Hierarquia: **Curso → Módulos → Disciplinas**.
+
+## O
+
+**Ocorrência da turma**
+Registro vinculado a uma turma (relação 1:N), classificado como **Problema**, **Deficiência**, **Caso de sucesso**, **Observação de participante** ou **Pontuação do instrutor**. Possui data dentro do período da turma, descrição obrigatória de até 2.000 caracteres, instrutor opcional (obrigatório na pontuação) e pontuação de 0 a 10 apenas no tipo Pontuação do instrutor. A consulta é permitida a usuários autenticados; a escrita exige `REGISTROS_GERENCIAR` e não é permitida em turmas canceladas.
 
 ## P
 

@@ -1,6 +1,6 @@
 # Checklist de capturas de tela — Manual do Usuário SGIAA
 
-**Versão:** 0.2
+**Versão:** 0.3
 **Última atualização:** 19/12/2026
 **Base de dados:** usar massa fictícia (`deploy/scripts/seed-demo.ps1` ou equivalente), mascarando nomes, e-mails e telefones reais.
 
@@ -35,6 +35,9 @@ Cada item corresponde a uma captura a produzir. Marque `[x]` ao concluir e regis
 | Turmas | W11 | Lista de turmas | `web/web-turmas-lista-01.png` | Alta | [ ] |
 | Turmas | W11 | Formulário de turma | `web/web-turmas-form-01.png` | Alta | [ ] |
 | Turmas | W11 | Confirmação de cancelar turma | `web/web-turmas-cancelar-01.png` | Baixa | [ ] |
+| Turmas | W23 | Detalhes da turma e lista de ocorrências | `web/web-turmas-detalhes-01.png` | Alta | [ ] |
+| Turmas | W23 | Formulário de ocorrência (pontuação do instrutor) | `web/web-turmas-ocorrencia-form-01.png` | Média | [ ] |
+| Turmas | W23 | Confirmação de remover ocorrência | `web/web-turmas-ocorrencia-remover-01.png` | Baixa | [ ] |
 | Períodos Letivos | W12 | Lista de períodos letivos | `web/web-periodos-lista-01.png` | Média | [ ] |
 | Períodos Letivos | W12 | Formulário de período letivo | `web/web-periodos-form-01.png` | Média | [ ] |
 | Feriados/Recessos | W13 | Lista de feriados/recessos | `web/web-feriados-lista-01.png` | Média | [ ] |

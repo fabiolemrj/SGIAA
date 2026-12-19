@@ -2,7 +2,7 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Web (Angular)
-> **Versão do manual:** 0.3
+> **Versão do manual:** 0.4
 > **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
@@ -37,7 +37,7 @@ Apresentar o layout do SGIAA Web, o menu lateral, a barra superior e a formataç
 | Módulos | Cadastro de módulos |
 | Disciplinas | Cadastro de disciplinas |
 | Ambientes | Cadastro de ambientes/salas |
-| Turmas | Cadastro de turmas |
+| Turmas | Cadastro de turmas e ocorrências |
 | Períodos Letivos | Cadastro de períodos letivos |
 | Feriados/Recessos | Datas sem aula |
 | Programações | Programação de disciplinas/turmas e geração de encontros |

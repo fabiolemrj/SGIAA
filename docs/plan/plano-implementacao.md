@@ -215,6 +215,12 @@ Ordem recomendada da §27 da Especificação Técnica 2.0. Cada fase termina com
 - [x] GitHub Actions: restore, build, testes, validação Docker, artefatos de API/Web e deploy com aprovação (GHCR + SSH, `deploy.yml` + `deploy/scripts/deploy-remote.sh`) implementados; lint do frontend configurado (ESLint + angular-eslint) e executado no CI.
 - [x] Documentação de deploy, backup e restore (procedimentos Docker Compose, validação e recuperação em `docs/deployment/implantacao.md`).
 
+### Fase 8 — Evolução planejada: Ocorrências da turma
+- [x] Planejamento aprovado — ver [`plano-ocorrencias-turma.md`](./plano-ocorrencias-turma.md).
+- [x] Backend: entidade `TurmaOcorrencia`, enum de tipos, migration, CRUD `/api/v1/turmas/{turmaId}/ocorrencias`, autorização `REGISTROS_GERENCIAR`, auditoria e testes.
+- [x] Web: página de detalhes da turma com sublista de ocorrências (criar/editar/remover condicionados à permissão de escrita; Consulta somente leitura).
+- [x] Manual e contrato da API atualizados e manual publicado regenerado.
+
 ---
 
 ## 7. Pendências que bloqueiam decisões

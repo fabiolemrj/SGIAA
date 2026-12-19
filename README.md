@@ -4,7 +4,7 @@
 
 # SGIAA — Sistema de Gestão de Instrutores e Agenda Acadêmica
 
-Sistema para administrar instrutores, qualificações, cursos, módulos, disciplinas, turmas, períodos letivos, ambientes, agenda acadêmica e comunicação manual por e-mail.
+Sistema para administrar instrutores, qualificações, cursos, módulos, disciplinas, turmas (incluindo ocorrências), períodos letivos, ambientes, agenda acadêmica e comunicação manual por e-mail.
 
 > **Repositórios separados:** o desenvolvimento dos componentes continua nos repositórios próprios:
 > - Backend: <https://github.com/fabiolemrj/sgiaa-api>

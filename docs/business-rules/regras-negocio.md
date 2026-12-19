@@ -79,6 +79,12 @@
 - Sem cadastro individual de alunos.
 - Disciplina pode ser oferecida em turmas diferentes; cada turma com programação/instrutor/ambiente distintos.
 - Na v1, cada disciplina de uma turma tem um único instrutor responsável (divisão entre instrutores é evolução futura).
+- Ocorrências da turma (Func. §11.3): sublista 1:N vinculada a uma turma existente, com tipo **Problema**, **Deficiência**, **Caso de sucesso**, **Observação de participante** ou **Pontuação do instrutor**.
+- Ocorrência: data obrigatória dentro do período da turma (`DataInicio` a `DataFim`), descrição obrigatória de até 2.000 caracteres e instrutor opcional (obrigatório para pontuação e validado quando informado).
+- Pontuação: obrigatória e inteira de 0 a 10 somente para **Pontuação do instrutor**; deve ser nula nos demais tipos.
+- Ocorrências são ordenadas por data e identificador decrescentes; remoção física com confirmação e auditoria.
+- Turmas canceladas permitem apenas consulta de ocorrências; inclusão, alteração e remoção retornam erro de validação.
+- Consulta de ocorrências permitida a qualquer usuário autenticado (inclui Consulta); escrita exige `REGISTROS_GERENCIAR`.
 
 ## 10. Períodos letivos (Func. §12)
 

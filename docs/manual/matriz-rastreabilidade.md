@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — Manual do Usuário SGIAA
 
-**Versão:** 0.3
+**Versão:** 0.4
 **Última atualização:** 19/12/2026
 
 Controle de cobertura do manual: cada tela/operação deve apontar para a regra funcional, a permissão exigida, o capítulo que a documenta e as capturas de tela.
@@ -33,6 +33,7 @@ Controle de cobertura do manual: cada tela/operação deve apontar para a regra 
 | W20 | Auditoria — lista e detalhe | §19 | §17 | `AUDITORIA_CONSULTAR` | [Auditoria](./web/auditoria.md) | A definir | Em revisão |
 | W21 | Comunicação — prévia, envio e histórico de e-mail | §18 | §16 | `EMAIL_ENVIAR` | [Comunicação](./web/comunicacao.md) | A definir | Em revisão |
 | W22 | Sobre o SGIAA | — | — | — | [Sobre](./web/sobre.md) | A definir | Em revisão |
+| W23 | Turmas — detalhes e ocorrências (criar, editar e remover) | §11.3 | §9 | Autenticado (consulta); `REGISTROS_GERENCIAR` (escrita) | [Turmas](./web/turmas.md) | A definir | Em revisão |
 
 ## Mobile (.NET MAUI)
 

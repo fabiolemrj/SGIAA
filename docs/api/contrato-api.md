@@ -85,6 +85,7 @@ Operações que gerem múltiplas alterações separam:
 | `/api/v1/disciplinas` | disciplinas e sequência | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/ambientes` | ambientes e recursos | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/turmas` | turmas | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/turmas/{turmaId}/ocorrencias` | consultar, criar, editar e remover ocorrências da turma | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/periodos-letivos` | períodos letivos | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/feriados-recessos` | datas sem aula | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/agenda` | consulta da agenda e filtros | autenticado (consulta conforme permissões) |
@@ -129,6 +130,53 @@ Operações que gerem múltiplas alterações separam:
   - Configuração opcional por ambiente: `Sistema:DireitosAutorais:Titular`, `Sistema:DireitosAutorais:Ano` e `Sistema:RepositorioUrl` (URL para obtenção do código-fonte, conforme AGPL). Padrão atual: titular **Fabio Leite**, ano 2026; sem configuração o ano usa o ano corrente.
   - A versão da API é obtida do assembly (`Version`/`InformationalVersion`).
 
+### 5.4 Ocorrências da turma (implementado)
+
+Prefixo: `/api/v1/turmas/{turmaId:int}/ocorrencias`. A turma deve existir (`404` caso contrário) e a ocorrência deve pertencer à turma informada (`404` caso contrário).
+
+| Método | Rota | Permissão | Resposta |
+|---|---|---|---|
+| `GET` | `/api/v1/turmas/{turmaId}/ocorrencias` | `[Authorize]` | `200` com lista ordenada por `dataOcorrencia` e `id` decrescentes |
+| `GET` | `/api/v1/turmas/{turmaId}/ocorrencias/{id}` | `[Authorize]` | `200` ou `404` |
+| `POST` | `/api/v1/turmas/{turmaId}/ocorrencias` | `REGISTROS_GERENCIAR` | `201 Created` com `Location` |
+| `PUT` | `/api/v1/turmas/{turmaId}/ocorrencias/{id}` | `REGISTROS_GERENCIAR` | `204 No Content` |
+| `DELETE` | `/api/v1/turmas/{turmaId}/ocorrencias/{id}` | `REGISTROS_GERENCIAR` | `204 No Content` |
+
+**Criar/Atualizar (`POST`/`PUT`):**
+
+```json
+{
+  "tipo": 5,
+  "dataOcorrencia": "2026-12-19",
+  "descricao": "Pontuação da turma",
+  "pontuacao": 9,
+  "instrutorId": 3
+}
+```
+
+**Resposta:**
+
+```json
+{
+  "id": 1,
+  "turmaId": 10,
+  "tipo": 5,
+  "dataOcorrencia": "2026-12-19",
+  "descricao": "Pontuação da turma",
+  "pontuacao": 9,
+  "instrutorId": 3,
+  "instrutorNome": "Nome do instrutor"
+}
+```
+
+- `tipo`: `1` = Problema, `2` = Deficiência, `3` = Caso de sucesso, `4` = Observação de participante, `5` = Pontuação do instrutor.
+- `dataOcorrencia`: obrigatória e deve estar entre `dataInicio` e `dataFim` da turma.
+- `descricao`: obrigatória, não vazia, até 2.000 caracteres.
+- `pontuacao`: obrigatória (inteiro de 0 a 10) para `tipo = 5`; deve ser nula nos demais tipos.
+- `instrutorId`: obrigatório para `tipo = 5`; opcional nos demais tipos; quando informado, o instrutor deve existir.
+- Turma cancelada: escrita retorna `400`; consulta continua disponível.
+- Auditoria: módulo `Turmas`, operações `CriarOcorrencia`, `AtualizarOcorrencia` e `RemoverOcorrencia`.
+
 ---
 
 ## 6. Autorização
@@ -137,7 +185,7 @@ Operações que gerem múltiplas alterações separam:
 - Operações de escrita em registros (adicionar, editar, inativar, ativar e remover): `REGISTROS_GERENCIAR`.
 - Permissão especial: `CALENDARIO_REORGANIZAR_PERIODOS`.
 - Permissões para operações sensíveis: administração de usuários (`USUARIOS_ADMINISTRAR`), alteração de aptidão (`INSTRUTOR_APTIDAO_ALTERAR`), envio de e-mail (`EMAIL_ENVIAR`), auditoria (`AUDITORIA_CONSULTAR`).
-- O perfil **Consulta** é somente leitura: não recebe permissões de escrita por padrão e não pode adicionar, editar ou apagar nenhum registro.
+- O perfil **Consulta** é somente leitura: não recebe permissões de escrita por padrão e não pode adicionar, editar ou apagar nenhum registro, inclusive ocorrências de turma (consulta permitida, escrita retorna `403`).
 - Web e Mobile obedecem à mesma política; o Web oculta ações de escrita sem a permissão correspondente e o backend é a autoridade final.
 
 ---

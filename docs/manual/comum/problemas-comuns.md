@@ -2,7 +2,7 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Web e Mobile
-> **Versão do manual:** 0.3
+> **Versão do manual:** 0.4
 > **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
@@ -24,7 +24,7 @@ Reunir mensagens de erro e situações recorrentes (acesso, sessão, conflitos d
 ## 3. Permissão negada ou ação indisponível
 
 - O backend valida as permissões em toda operação protegida. A mensagem devolvida pela API (*detail*) é exibida no Web e no Mobile.
-- **Cadastros, programações e encontros:** adicionar, editar, ativar/inativar e remover exigem `REGISTROS_GERENCIAR`. O perfil **Consulta** não possui essa permissão e não pode alterar nenhum registro; as ações de escrita ficam ocultas no Web e são recusadas pela API (HTTP 403).
+- **Cadastros, ocorrências de turma, programações e encontros:** adicionar, editar, ativar/inativar e remover exigem `REGISTROS_GERENCIAR`. O perfil **Consulta** não possui essa permissão e não pode alterar nenhum registro; as ações de escrita ficam ocultas no Web e são recusadas pela API (HTTP 403). Em **Turmas**, o perfil Consulta pode abrir os detalhes e consultar as ocorrências.
 - **Reorganização:** exige `CALENDARIO_REORGANIZAR_PERIODOS`. No Mobile e no Web a ação fica oculta sem a permissão; chamadas diretas à API são recusadas.
 - **Usuários, auditoria, comunicação e aptidão:** permissões específicas (`USUARIOS_ADMINISTRAR`, `AUDITORIA_CONSULTAR`, `EMAIL_ENVIAR`, `INSTRUTOR_APTIDAO_ALTERAR`).
 - **Ação:** solicite ao administrador a permissão/perfil adequado e verifique se é necessário entrar novamente após a alteração.
@@ -58,6 +58,12 @@ Reunir mensagens de erro e situações recorrentes (acesso, sessão, conflitos d
 | “Selecione o curso” / “Selecione o módulo” / “Selecione a disciplina” / “Selecione a turma” | Seleção obrigatória não informada. | Selecione o item. |
 | “Informe o código” / “Informe a data inicial” / “Informe a data final” / “Informe a quantidade de alunos” | Campo obrigatório de turma/período vazio. | Preencha o campo. |
 | “Nenhuma disciplina ativa disponível para vínculo.” | Sem disciplinas ativas para criar aptidão. | Cadastre/ative disciplinas. |
+| “A data deve estar entre a data inicial e a data final da turma.” | Data da ocorrência fora do período da turma. | Informe uma data dentro do período da turma. |
+| “A pontuação deve estar entre 0 e 10” / “Informe a pontuação” | Pontuação ausente ou fora da faixa na ocorrência de **Pontuação do instrutor**. | Informe um inteiro de 0 a 10. |
+| “Informe o instrutor para ocorrências do tipo Pontuação do instrutor.” | Ocorrência de pontuação sem instrutor. | Selecione um instrutor cadastrado. |
+| “A pontuação só é permitida para ocorrências do tipo Pontuação do instrutor.” | Pontuação informada em tipo diferente. | Remova a pontuação ou altere o tipo. |
+| “Não é possível alterar ocorrências de uma turma cancelada.” | Tentativa de escrita em ocorrência de turma cancelada. | A turma cancelada permite somente consulta. |
+| “A descrição deve ter no máximo 2000 caracteres.” | Descrição de ocorrência acima do limite. | Reduza o texto para até 2.000 caracteres. |
 
 ## 6. Falhas de e-mail (Web)
 

@@ -2,7 +2,7 @@
 
 **Status:** Em elaboração
 **Plataforma:** Web e Mobile
-**Versão do manual:** 0.3
+**Versão do manual:** 0.4
 **Última revisão:** 19/12/2026
 
 ## Como funciona
@@ -17,7 +17,7 @@
 
 | Permissão | O que permite | Onde aparece |
 |---|---|---|
-| `REGISTROS_GERENCIAR` | Adicionar, editar, inativar, ativar e remover registros do sistema (cadastros, programações e encontros). | Web (listas, formulários e detalhes das telas de cadastros, Programações e Agenda) |
+| `REGISTROS_GERENCIAR` | Adicionar, editar, inativar, ativar e remover registros do sistema (cadastros, ocorrências de turma, programações e encontros). | Web (listas, formulários e detalhes das telas de cadastros, Turmas > Ocorrências, Programações e Agenda) |
 | `CALENDARIO_REORGANIZAR_PERIODOS` | Gerar prévia e confirmar a reorganização inteligente de uma programação. | Web (Detalhes da programação) e Mobile (Detalhes da programação) |
 | `USUARIOS_ADMINISTRAR` | Administrar usuários, perfis, vínculos entre usuários e perfis e permissões dos perfis. | Web (Usuários e permissões) |
 | `INSTRUTOR_APTIDAO_ALTERAR` | Alterar/avaliar a aptidão de instrutores para disciplinas. | Web (Instrutores > Aptidões) |
@@ -40,7 +40,7 @@ Os perfis criados na carga inicial do sistema servem como ponto de partida e pod
 
 | Recurso | Web | Mobile |
 |---|---|---|
-| Cadastros completos (instrutores, cursos, módulos, disciplinas, ambientes, turmas, períodos letivos, feriados/recessos) | Sim | Não (apenas consulta de instrutores e turmas) |
+| Cadastros completos (instrutores, cursos, módulos, disciplinas, ambientes, turmas, ocorrências de turma, períodos letivos, feriados/recessos) | Sim | Não (apenas consulta de instrutores e turmas, sem ocorrências) |
 | Usuários, perfis e permissões | Sim | Não |
 | Auditoria | Sim | Não |
 | Comunicação (e-mail) | Sim | Não (fora da v1) |

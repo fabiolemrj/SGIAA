@@ -55,6 +55,9 @@ pelas aplicações Web e Mobile.
 -   Definição opcional de sequência de realização de disciplinas.
 -   Cadastro de ambientes/salas e recursos.
 -   Cadastro de turmas e períodos letivos opcionais.
+-   Registro de ocorrências vinculadas a cada turma (problemas,
+    deficiências, casos de sucesso, observações de participantes e
+    pontuações do instrutor).
 -   Agenda acadêmica com visualizações diária, semanal e mensal.
 -   Filtros combináveis por curso, disciplina, instrutor e turma.
 -   Programação individual de aulas e geração automática de encontros.
@@ -314,6 +317,43 @@ Quantidade de alunos. - Situação: ativa, concluída ou cancelada.
     diferentes fica para evolução futura.
 -   A modelagem deve permitir essa evolução sem reformulação
     significativa.
+
+### 11.3 Ocorrências da turma
+
+Cada turma pode possuir uma sublista vinculada de ocorrências (relação
+1:N), destinada a registrar fatos observados durante o período da turma.
+As ocorrências são classificadas nos seguintes tipos:
+
+-   **Problema**.
+-   **Deficiência**.
+-   **Caso de sucesso**.
+-   **Observação de participante**.
+-   **Pontuação do instrutor**.
+
+Campos da ocorrência:
+
+-   Tipo (obrigatório).
+-   Data da ocorrência (obrigatória, dentro do período da turma).
+-   Descrição (obrigatória, texto livre de até 2.000 caracteres).
+-   Pontuação (obrigatória apenas para **Pontuação do instrutor**,
+    inteiro de 0 a 10; nos demais tipos deve ser nula).
+-   Instrutor (opcional nos demais tipos e obrigatório para
+    **Pontuação do instrutor**; quando informado, deve existir).
+
+Regras:
+
+-   A ocorrência só existe vinculada a uma turma cadastrada.
+-   A sublista é ordenada da ocorrência mais recente para a mais antiga.
+-   Turmas canceladas não aceitam inclusão, alteração nem remoção de
+    ocorrências; a consulta permanece permitida.
+-   A consulta é permitida a qualquer usuário autenticado, inclusive ao
+    perfil **Consulta**.
+-   A inclusão, alteração e remoção exigem a permissão
+    `REGISTROS_GERENCIAR`.
+-   A remoção é física, exige confirmação na interface e é registrada na
+    auditoria, assim como a inclusão e a alteração.
+-   A ocorrência não altera a situação da turma nem gera encontros na
+    agenda.
 
 ## 12. Períodos letivos
 
@@ -602,6 +642,7 @@ Mobile sem decisão adicional.
 ### 19.1 Eventos a registrar
 
 -   Inclusões, alterações e exclusões.
+-   Inclusão, alteração e remoção de ocorrências da turma.
 -   Login, logout e tentativas não autorizadas.
 -   Alterações de permissões.
 -   Criação de agendamento.
