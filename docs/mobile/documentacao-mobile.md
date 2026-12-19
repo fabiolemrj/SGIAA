@@ -78,7 +78,7 @@ src/mobile/
 O logo utilizado na versão Web (`assets/branding/logo-512.png`, fundo transparente) foi incorporado ao Mobile:
 
 - `Resources/AppIcon/appicon.png`: ícone do aplicativo, com cor de fundo `#3F51B5` (alinhada ao primário do Web).
-- `Resources/Splash/splash.png`: imagem de abertura, com fundo `#3F51B5` e `BaseSize` 192×192.
+- `Resources/Splash/splash.png`: imagem de abertura, com fundo `#3F51B5` e `BaseSize` 192×192. No Android 13+, `Platforms/Android/Resources/values-v33/styles.xml` define `windowSplashScreenBehavior=icon_preferred` no `Maui.SplashTheme` para garantir a exibição do logo mesmo quando o app inicia rapidamente.
 - `Resources/Images/logo.png` (a partir de `assets/branding/logo-192.png`): logo exibida na tela de Login e na tela principal (**Início**).
 
 Para atualizar a marca, recopie os arquivos de `assets/branding/` para os caminhos acima mantendo os mesmos nomes; o build MAUI (Resizetizer) gera os tamanhos necessários para cada plataforma.
