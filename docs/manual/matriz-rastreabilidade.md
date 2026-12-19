@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — Manual do Usuário SGIAA
 
-**Versão:** 0.2
+**Versão:** 0.3
 **Última atualização:** 19/12/2026
 
 Controle de cobertura do manual: cada tela/operação deve apontar para a regra funcional, a permissão exigida, o capítulo que a documenta e as capturas de tela.
@@ -53,7 +53,7 @@ Controle de cobertura do manual: cada tela/operação deve apontar para a regra 
 
 | # | Constatação | Impacto no manual |
 |---|---|---|
-| 1 | No Web, os itens de menu e a ação **Reorganizar período** não são ocultados por permissão na interface; a recusa ocorre no backend. | Documentar que a ação pode aparecer mesmo sem permissão e que o sistema recusa a operação; orientar a solicitar permissão ao administrador. |
+| 1 | No Web, os itens de menu não são ocultados por permissão; as ações de escrita (adicionar, editar, remover, ativar/inativar) e **Reorganizar período** ficam ocultas sem a permissão correspondente, e o backend recusa a operação. | Documentar que o perfil Consulta é somente visualização, que as ações de escrita ficam ocultas e que o backend valida as permissões. |
 | 2 | No Mobile, a ação de reorganização só é exibida com `CALENDARIO_REORGANIZAR_PERIODOS`. | Documentar a diferença Web x Mobile. |
 | 3 | Mobile não possui cadastros completos, usuários, auditoria nem envio de e-mail na v1. | Limitar o manual Mobile ao escopo existente e registrar a limitação. |
 | 4 | Renovação automática de token não implementada; HTTP 401 encerra a sessão. | Documentar que o usuário deve refazer o login ao ser redirecionado. |
@@ -64,6 +64,7 @@ Controle de cobertura do manual: cada tela/operação deve apontar para a regra 
 | 9 | Não há tela no Web para configurar a sequência de disciplinas no curso (§7.4). | Registrar como limitação no capítulo de Disciplinas. |
 | 10 | O formulário de Ambientes não possui o campo de **recursos**; possui Nome, Capacidade máxima e Descrição. | Documentar apenas os campos existentes. |
 | 11 | Cursos, módulos, disciplinas, ambientes e períodos letivos só oferecem **Inativar** (sem reativar/excluir na UI); Turmas só oferecem **Cancelar**; Feriados/Recessos oferecem **Remover**. | Registrar as ações disponíveis como limitações da versão. |
+| 12 | Operações de escrita em cadastros, programações e encontros exigem `REGISTROS_GERENCIAR` (ou permissão específica, como `INSTRUTOR_APTIDAO_ALTERAR`). | Explicar em Permissões e FAQ que o perfil Consulta não adiciona, edita nem apaga registros. |
 
 ## Pendências que afetam o manual
 

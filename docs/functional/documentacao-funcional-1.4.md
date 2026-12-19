@@ -107,6 +107,9 @@ concedidas. - Não pode criar, alterar ou excluir informações.
     exclusivamente do nome do perfil.
 -   O backend deve validar permissões em toda operação protegida.
 -   Web e Mobile devem respeitar as mesmas regras de autorização.
+-   As operações de inclusão, alteração e exclusão de registros exigem
+    a permissão `REGISTROS_GERENCIAR` (ou permissão específica da
+    operação); o perfil Consulta não recebe essas permissões por padrão.
 -   A permissão especial de reorganização é
     `CALENDARIO_REORGANIZAR_PERIODOS`.
 -   Operações de envio de e-mail também devem exigir autorização

@@ -2,6 +2,8 @@
 
 **Status:** Em elaboração
 **Plataforma:** Web e Mobile
+**Versão do manual:** 0.3
+**Última revisão:** 19/12/2026
 
 Termos usados na interface e no manual, em ordem alfabética.
 
@@ -43,7 +45,7 @@ Situação em que uma programação ou alteração viola uma regra, como sobrepo
 Perfil inicial com gestão funcional do sistema, incluindo cadastros, agenda, programações, reorganização, comunicação e auditoria, conforme permissões. Não possui, por padrão, a permissão de administrar usuários.
 
 **Consulta**
-Perfil inicial de somente visualização, sem permissões de alteração por padrão.
+Perfil inicial de somente visualização, sem permissões de alteração por padrão. O perfil Consulta não pode adicionar, editar ou apagar nenhum registro do sistema.
 
 **Curso**
 Nível superior da estrutura acadêmica. Agrupa módulos e disciplinas e possui carga horária total. Hierarquia: **Curso → Módulos → Disciplinas**.
@@ -107,7 +109,7 @@ Conjunto nomeado de permissões atribuído a usuários. Os perfis iniciais são 
 Intervalo de datas opcional (nome, data inicial, data final e situação) usado para organizar turmas. A agenda não depende de períodos letivos cadastrados.
 
 **Permissão**
-Autorização específica que libera uma operação ou tela, validada pelo backend em toda ação protegida. Exemplos: `CALENDARIO_REORGANIZAR_PERIODOS`, `USUARIOS_ADMINISTRAR`, `INSTRUTOR_APTIDAO_ALTERAR`, `EMAIL_ENVIAR`, `AUDITORIA_CONSULTAR`.
+Autorização específica que libera uma operação ou tela, validada pelo backend em toda ação protegida. Exemplos: `REGISTROS_GERENCIAR`, `CALENDARIO_REORGANIZAR_PERIODOS`, `USUARIOS_ADMINISTRAR`, `INSTRUTOR_APTIDAO_ALTERAR`, `EMAIL_ENVIAR`, `AUDITORIA_CONSULTAR`.
 
 **Prévia**
 Simulação exibida antes de confirmar uma operação que altera vários encontros. A prévia não grava alterações; a confirmação revalida as condições antes de salvar.

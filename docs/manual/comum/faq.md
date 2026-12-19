@@ -2,7 +2,7 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Web e Mobile
-> **Versão do manual:** 0.2
+> **Versão do manual:** 0.3
 > **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
@@ -35,6 +35,9 @@ Não. O envio manual de e-mail está disponível somente no Web na v1.
 
 **Posso cadastrar instrutores ou turmas no Mobile?**
 Não. No Mobile essas telas são somente leitura; use o Web para cadastros e alterações.
+
+**O perfil Consulta pode adicionar, editar ou excluir registros?**
+Não. O perfil **Consulta** é somente visualização: não pode adicionar, editar ou apagar nenhum registro do sistema. As ações de escrita ficam ocultas na interface e o backend também recusa a operação (HTTP 403). Para cadastrar ou alterar dados, solicite ao administrador um perfil com a permissão `REGISTROS_GERENCIAR` (ou a permissão específica da operação).
 
 **O Mobile atende instrutores?**
 Não. O Mobile é destinado à coordenação e a usuários autorizados.

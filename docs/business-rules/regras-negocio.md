@@ -10,9 +10,10 @@
 
 ## 1. Perfis, usuários e permissões (Func. §4)
 
-- Perfis iniciais: **Administrador** (acesso completo), **Coordenação** (gestão funcional + envio de e-mail conforme permissão), **Consulta** (somente visualização).
+- Perfis iniciais: **Administrador** (acesso completo), **Coordenação** (gestão funcional + envio de e-mail conforme permissão), **Consulta** (somente visualização; não pode adicionar, editar ou apagar registros).
 - Permissões configuráveis; não depender do nome do perfil.
 - Backend valida permissões em toda operação protegida.
+- Operações de escrita em registros (adicionar, editar, ativar/inativar, remover) exigem `REGISTROS_GERENCIAR` ou a permissão específica da operação.
 - Permissão especial: `CALENDARIO_REORGANIZAR_PERIODOS`.
 - Envio de e-mail exige autorização específica.
 - Mobile: somente coordenação/usuários autorizados; não disponível a instrutores na v1.

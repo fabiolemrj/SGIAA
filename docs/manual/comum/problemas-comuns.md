@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Web e Mobile
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.3
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -24,7 +24,8 @@ Reunir mensagens de erro e situações recorrentes (acesso, sessão, conflitos d
 ## 3. Permissão negada ou ação indisponível
 
 - O backend valida as permissões em toda operação protegida. A mensagem devolvida pela API (*detail*) é exibida no Web e no Mobile.
-- **Reorganização:** exige `CALENDARIO_REORGANIZAR_PERIODOS`. No Mobile a ação fica oculta sem a permissão; no Web a ação aparece, mas a operação é recusada.
+- **Cadastros, programações e encontros:** adicionar, editar, ativar/inativar e remover exigem `REGISTROS_GERENCIAR`. O perfil **Consulta** não possui essa permissão e não pode alterar nenhum registro; as ações de escrita ficam ocultas no Web e são recusadas pela API (HTTP 403).
+- **Reorganização:** exige `CALENDARIO_REORGANIZAR_PERIODOS`. No Mobile e no Web a ação fica oculta sem a permissão; chamadas diretas à API são recusadas.
 - **Usuários, auditoria, comunicação e aptidão:** permissões específicas (`USUARIOS_ADMINISTRAR`, `AUDITORIA_CONSULTAR`, `EMAIL_ENVIAR`, `INSTRUTOR_APTIDAO_ALTERAR`).
 - **Ação:** solicite ao administrador a permissão/perfil adequado e verifique se é necessário entrar novamente após a alteração.
 

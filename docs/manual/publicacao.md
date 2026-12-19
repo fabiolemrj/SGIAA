@@ -1,6 +1,6 @@
 # Publicação e manutenção — Manual do Usuário SGIAA
 
-**Versão:** 0.2
+**Versão:** 0.3
 **Última atualização:** 19/12/2026
 
 Este documento define a estrutura e o processo de publicação do Manual do Usuário. O manual é escrito em Markdown em `docs/manual/` e pode ser publicado como site estático, PDF ou ambos.
@@ -87,6 +87,7 @@ Para PDF (opcional), adicionar etapa posterior com Pandoc ou plugin de PDF do Mk
 |---|---|---|---|
 | 0.1 | 17/12/2026 | — | Estrutura inicial, capítulos Web, Mobile e comuns redigidos (em revisão). |
 | 0.2 | 19/12/2026 | — | Mobile: filtros em Instrutores, Programações e Turmas; acesso à tela Sobre pelo menu lateral; orientações de build Release Android. |
+| 0.3 | 19/12/2026 | — | Permissão `REGISTROS_GERENCIAR` para operações de escrita e reforço de que o perfil Consulta é somente visualização (não adiciona, edita nem apaga registros). |
 
 ## 6. Processo de manutenção
 

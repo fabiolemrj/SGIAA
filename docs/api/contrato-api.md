@@ -76,24 +76,24 @@ Operações que gerem múltiplas alterações separam:
 | `/api/v1/auth` | login, renovação, logout | — |
 | `/api/v1/usuarios` | administração de usuários | admin |
 | `/api/v1/perfis` | perfis e permissões | admin |
-| `/api/v1/instrutores` | CRUD lógico, consulta e filtros | coordenação/admin |
-| `/api/v1/instrutores/{id}/qualificacoes` | gerenciar qualificações | coordenação/admin |
-| `/api/v1/instrutores/{id}/disponibilidades` | gerenciar disponibilidade | coordenação/admin |
-| `/api/v1/instrutores/{id}/aptidoes` | consultar e avaliar aptidões | coordenação/admin |
-| `/api/v1/cursos` | cursos | coordenação/admin |
-| `/api/v1/modulos` | módulos | coordenação/admin |
-| `/api/v1/disciplinas` | disciplinas e sequência | coordenação/admin |
-| `/api/v1/ambientes` | ambientes e recursos | coordenação/admin |
-| `/api/v1/turmas` | turmas | coordenação/admin |
-| `/api/v1/periodos-letivos` | períodos letivos | coordenação/admin |
-| `/api/v1/feriados-recessos` | datas sem aula | coordenação/admin |
+| `/api/v1/instrutores` | CRUD lógico, consulta e filtros | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/instrutores/{id}/qualificacoes` | gerenciar qualificações | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/instrutores/{id}/disponibilidades` | gerenciar disponibilidade | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/instrutores/{id}/aptidoes` | consultar e avaliar aptidões | `INSTRUTOR_APTIDAO_ALTERAR` (escrita) |
+| `/api/v1/cursos` | cursos | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/modulos` | módulos | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/disciplinas` | disciplinas e sequência | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/ambientes` | ambientes e recursos | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/turmas` | turmas | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/periodos-letivos` | períodos letivos | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/feriados-recessos` | datas sem aula | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/agenda` | consulta da agenda e filtros | autenticado (consulta conforme permissões) |
-| `/api/v1/programacoes` | criar e consultar programações | coordenação/admin |
-| `/api/v1/programacoes/{id}/gerar-previa` | simular geração automática | coordenação/admin |
-| `/api/v1/programacoes/{id}/confirmar-geracao` | confirmar geração | coordenação/admin |
-| `/api/v1/encontros/{id}` | consultar/alterar encontro | coordenação/admin |
+| `/api/v1/programacoes` | criar e consultar programações | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/programacoes/{id}/gerar-previa` | simular geração automática | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/programacoes/{id}/confirmar-geracao` | confirmar geração | `REGISTROS_GERENCIAR` (escrita) |
+| `/api/v1/encontros/{id}` | consultar/alterar encontro | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/encontros/{id}/historico` | consultar histórico | autenticado |
-| `/api/v1/programacoes/{id}/recalcular-previa` | simular recálculo | coordenação/admin |
+| `/api/v1/programacoes/{id}/recalcular-previa` | simular recálculo | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/agenda/reorganizacoes/previa` | simular reorganização | `CALENDARIO_REORGANIZAR_PERIODOS` |
 | `/api/v1/agenda/reorganizacoes/confirmar` | confirmar reorganização | `CALENDARIO_REORGANIZAR_PERIODOS` |
 | `/api/v1/emails/previa` | preparar prévia de e-mail | `EMAIL_ENVIAR` |
@@ -102,6 +102,8 @@ Operações que gerem múltiplas alterações separam:
 | `/api/v1/auditoria` | consultar auditoria | permissão de auditoria |
 
 > O agente deve ajustar os endpoints ao padrão efetivo da solução e registrar os contratos finais aqui, sem criar rotas redundantes.
+>
+> **Operações de escrita:** requisições `POST`, `PUT` e `DELETE` de cadastros, programações e encontros exigem a permissão `REGISTROS_GERENCIAR` (ou a permissão específica indicada, como `INSTRUTOR_APTIDAO_ALTERAR`, `EMAIL_ENVIAR`, `CALENDARIO_REORGANIZAR_PERIODOS` e `USUARIOS_ADMINISTRAR`). O perfil **Consulta** não recebe essas permissões por padrão e recebe `403 Forbidden` ao tentar alterar registros.
 
 ### 5.1 E-mail (implementado)
 
@@ -132,9 +134,11 @@ Operações que gerem múltiplas alterações separam:
 ## 6. Autorização
 
 - RBAC por perfis e permissões configuráveis; verificação no backend em toda operação protegida.
+- Operações de escrita em registros (adicionar, editar, inativar, ativar e remover): `REGISTROS_GERENCIAR`.
 - Permissão especial: `CALENDARIO_REORGANIZAR_PERIODOS`.
-- Permissões para operações sensíveis: administração de usuários, alteração de aptidão, envio de e-mail, auditoria.
-- Web e Mobile obedecem à mesma política.
+- Permissões para operações sensíveis: administração de usuários (`USUARIOS_ADMINISTRAR`), alteração de aptidão (`INSTRUTOR_APTIDAO_ALTERAR`), envio de e-mail (`EMAIL_ENVIAR`), auditoria (`AUDITORIA_CONSULTAR`).
+- O perfil **Consulta** é somente leitura: não recebe permissões de escrita por padrão e não pode adicionar, editar ou apagar nenhum registro.
+- Web e Mobile obedecem à mesma política; o Web oculta ações de escrita sem a permissão correspondente e o backend é a autoridade final.
 
 ---
 

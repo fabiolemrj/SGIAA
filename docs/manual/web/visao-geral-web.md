@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Web (Angular)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.3
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -13,6 +13,7 @@ Apresentar o layout do SGIAA Web, o menu lateral, a barra superior e a formataç
 
 - Todos os usuários autenticados.
 - Os itens do menu são exibidos na navegação, mas as operações são autorizadas pelo backend conforme as permissões do perfil. Uma ação sem permissão é recusada e a mensagem retornada é exibida na tela.
+- Ações de adicionar, editar, remover e ativar/inativar ficam ocultas quando o usuário não possui a permissão correspondente (por exemplo, o perfil **Consulta** não tem permissão de escrita e não pode adicionar, editar ou apagar nenhum registro).
 
 ## 3. Antes de começar
 
