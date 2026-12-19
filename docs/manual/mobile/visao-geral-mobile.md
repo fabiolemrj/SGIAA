@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Mobile (.NET MAUI)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -28,15 +28,15 @@ Apresentar o aplicativo **SGIAA Mobile**, seu menu lateral, o escopo disponível
 
 | Item | Conteúdo |
 |---|---|
-| **Início** | Tela principal com saudação, data e atalhos. |
+| **Início** | Tela principal com saudação, data e atalhos para Agenda, Programações, Instrutores e Turmas. |
 | **Agenda** | Calendário/Lista, filtros e encontros. |
-| **Programações** | Consulta de programações e encontros; reorganização conforme permissão. |
-| **Instrutores** | Consulta somente leitura. |
-| **Turmas** | Consulta somente leitura. |
-| **Sobre** | Versão do app, direitos autorais e licença. |
+| **Programações** | Consulta de programações e encontros com filtros por curso, disciplina, instrutor e turma; reorganização conforme permissão. |
+| **Instrutores** | Consulta somente leitura com filtros de busca (nome, e-mail ou telefone) e situação (Ativo/Inativo). |
+| **Turmas** | Consulta somente leitura com filtros de busca (código ou curso), curso e situação (Ativa/Concluída/Cancelada). |
+| **Sobre** | Versão do app, direitos autorais e licença. Acesso exclusivamente pelo menu lateral. |
 | **Sair** | Encerra a sessão e retorna ao Login. |
 
-**Escopo disponível na v1:** login, Início, Agenda (Calendário Mês/Semana/Dia e Lista), Filtros da Agenda, Detalhes do Encontro, Programações, Detalhes da Programação, Reorganização (com `CALENDARIO_REORGANIZAR_PERIODOS`), consulta de Instrutores e Turmas, Sobre e Licença AGPL-3.0.
+**Escopo disponível na v1:** login, Início, Agenda (Calendário Mês/Semana/Dia e Lista), Filtros da Agenda, Detalhes do Encontro, Programações com filtros, Detalhes da Programação, Reorganização (com `CALENDARIO_REORGANIZAR_PERIODOS`), consulta de Instrutores e Turmas com filtros, Sobre (no menu lateral) e Licença AGPL-3.0.
 
 **Fora do escopo da v1:** cadastros completos (instrutores, cursos, módulos, disciplinas, ambientes, turmas, períodos letivos, feriados/recessos), usuários/permissões, auditoria e envio de e-mail.
 
@@ -49,7 +49,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 1. Abra o aplicativo SGIAA e autentique-se (ver [Login e Início](./login-e-inicio.md)).
 2. Toque no ícone de menu (canto superior esquerdo) para abrir o **menu lateral**.
 3. Escolha o módulo desejado: **Início**, **Agenda**, **Programações**, **Instrutores**, **Turmas** ou **Sobre**.
-4. Para encerrar, toque em **Sair** no menu lateral.
+4. A tela **Sobre** é aberta pelo item **Sobre** do menu lateral (não há atalho para ela na tela Início).
+5. Para encerrar, toque em **Sair** no menu lateral.
 
 **Resultado esperado:** o módulo selecionado é exibido e o menu lateral fecha. Ao escolher **Sair**, o aplicativo retorna à tela de **Login**.
 
@@ -78,6 +79,7 @@ Não há campos de formulário nesta visão geral.
 - **Sem cadastros completos**: Instrutores e Turmas são somente leitura (pendência PT-06/PF-05).
 - Não há renovação automática de token: em sessão expirada, o usuário volta ao Login.
 - As ações disponíveis dependem das permissões validadas no backend; no Mobile a ação de reorganização só é exibida quando o usuário possui a permissão específica.
+- As listas de Instrutores, Programações e Turmas possuem filtros locais aplicados sobre os dados carregados da API.
 - Em desenvolvimento, o Android permite tráfego HTTP local; em produção, exige-se HTTPS.
 
 ## 10. Referências

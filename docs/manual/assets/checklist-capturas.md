@@ -1,7 +1,7 @@
 # Checklist de capturas de tela — Manual do Usuário SGIAA
 
-**Versão:** 0.1
-**Última atualização:** 17/12/2026
+**Versão:** 0.2
+**Última atualização:** 19/12/2026
 **Base de dados:** usar massa fictícia (`deploy/scripts/seed-demo.ps1` ou equivalente), mascarando nomes, e-mails e telefones reais.
 
 Cada item corresponde a uma captura a produzir. Marque `[x]` ao concluir e registre a data e a versão do sistema no rodapé desta página. Convenções de nome e resolução em [README.md](./README.md).
@@ -85,13 +85,16 @@ Cada item corresponde a uma captura a produzir. Marque `[x]` ao concluir e regis
 | Agenda | M03 | Filtros da agenda | `mobile/mob-agenda-filtros-01.png` | Média | [ ] |
 | Agenda | M04 | Detalhes do Encontro | `mobile/mob-agenda-encontro-01.png` | Alta | [ ] |
 | Programações | M05 | Lista de programações | `mobile/mob-programacoes-lista-01.png` | Alta | [ ] |
+| Programações | M05 | Filtros de programações | `mobile/mob-programacoes-filtros-01.png` | Média | [ ] |
 | Programações | M05 | Detalhes da programação (com permissão) | `mobile/mob-programacao-detalhes-01.png` | Alta | [ ] |
 | Programações | M05 | Detalhes sem o botão de reorganizar (comparativo) | `mobile/mob-programacao-detalhes-sem-permissao-01.png` | Baixa | [ ] |
 | Programações | M06 | Alerta Confirmar reorganização | `mobile/mob-reorganizacao-confirmar-01.png` | Alta | [ ] |
 | Programações | M06 | Alerta Não é possível reorganizar | `mobile/mob-reorganizacao-nao-possivel-01.png` | Baixa | [ ] |
 | Programações | M06 | Alerta Reorganização concluída | `mobile/mob-reorganizacao-concluida-01.png` | Média | [ ] |
 | Instrutores | M07 | Lista de instrutores | `mobile/mob-instrutores-01.png` | Alta | [ ] |
+| Instrutores | M07 | Filtros de instrutores | `mobile/mob-instrutores-filtros-01.png` | Média | [ ] |
 | Turmas | M08 | Lista de turmas | `mobile/mob-turmas-01.png` | Alta | [ ] |
+| Turmas | M08 | Filtros de turmas | `mobile/mob-turmas-filtros-01.png` | Média | [ ] |
 | Sobre e licença | M09 | Tela Sobre | `mobile/mob-sobre-01.png` | Média | [ ] |
 | Sobre e licença | M09 | Tela Licença AGPL-3.0 | `mobile/mob-licenca-01.png` | Média | [ ] |
 

@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Mobile (.NET MAUI)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -15,7 +15,7 @@ Exibir informações do aplicativo (versão, direitos autorais e licença AGPL-3
 
 ## 3. Antes de começar
 
-- Acessar **Sobre** no menu lateral ou pelo atalho **Sobre o SGIAA** na tela **Início**.
+- Acessar **Sobre** no menu lateral do aplicativo.
 
 ## 4. Tela
 
@@ -40,7 +40,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 ## 5. Passo a passo
 
-1. Abra **Sobre** no menu lateral ou toque em **Sobre o SGIAA** na tela Início.
+1. Abra o **menu lateral** e toque em **Sobre**.
 2. Consulte a versão do app, os direitos autorais e o resumo da licença.
 3. Toque em **Ver licença completa** para ler o texto integral offline.
 4. Use **Abrir site oficial da licença** ou **Abrir código-fonte** para abrir os links no navegador/dispositivo.
@@ -69,6 +69,7 @@ Não há campos de formulário. As informações vêm de:
 
 ## 9. Dicas e limitações
 
+- O acesso à tela **Sobre** é feito exclusivamente pelo menu lateral; não há atalho na tela **Início**.
 - A licença completa está empacotada no aplicativo, garantindo leitura offline.
 - A versão exibida é a **versão do app** (obtida do próprio aplicativo).
 - O botão **Abrir código-fonte** depende da configuração do ambiente; quando ausente, siga a orientação exibida.

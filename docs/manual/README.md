@@ -1,6 +1,7 @@
 # Manual do Usuário — SGIAA
 
-**Versão do manual:** 0.1 (estrutura inicial)
+**Versão do manual:** 0.2
+**Última atualização:** 19/12/2026
 **Status:** Em elaboração
 **Sistema documentado:** Frontend Web (Angular) e Mobile (.NET MAUI) do SGIAA
 

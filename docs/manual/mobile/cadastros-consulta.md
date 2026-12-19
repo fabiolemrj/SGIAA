@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Mobile (.NET MAUI)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -22,17 +22,34 @@ Consultar, no Mobile, a lista de instrutores e a lista de turmas cadastradas, em
 
 **Instrutores (título **Instrutores**):**
 
+- Botão **Filtros**, resumo dos filtros ativos (ex.: **Busca: … · Situação: Ativo** ou **Sem filtros**) e botão **Limpar** (exibido quando há filtros ativos).
 - Botão **Atualizar instrutores**.
 - Cartões com: **Nome completo**, resumo de contato (e-mails e telefones cadastrados), **Escolaridade** e situação (**Ativo**/*Inativo*).
 - Sem registros: **Nenhum instrutor encontrado.**
 - Indicador de carregamento e mensagem de erro, quando aplicável.
 
+**Filtros de instrutores (tela modal, título **Filtros**):**
+
+- Título **Filtros de instrutores** e botão **Cancelar**.
+- Campo **Busca** (placeholder **Nome, e-mail ou telefone**).
+- Campo **Situação** com as opções **Todas**, **Ativo** e **Inativo**.
+- Botões **Limpar filtros** e **Aplicar filtros**.
+
 **Turmas (título **Turmas**):**
 
+- Botão **Filtros**, resumo dos filtros ativos (ex.: **Busca: … · Curso: … · Situação: Ativa** ou **Sem filtros**) e botão **Limpar** (exibido quando há filtros ativos).
 - Botão **Atualizar turmas**.
 - Cartões com: **<Código> — <Curso>**, período (*dd/MM/aaaa a dd/MM/aaaa*), quantidade de alunos (**N aluno(s)**) e situação (**Ativa**, **Concluída** ou **Cancelada**).
 - Sem registros: **Nenhuma turma encontrada.**
 - Indicador de carregamento e mensagem de erro, quando aplicável.
+
+**Filtros de turmas (tela modal, título **Filtros**):**
+
+- Título **Filtros de turmas** e botão **Cancelar**.
+- Campo **Busca** (placeholder **Código ou curso**).
+- Campo **Curso** com a opção **Todos** e os cursos cadastrados.
+- Campo **Situação** com as opções **Todas**, **Ativa**, **Concluída** e **Cancelada**.
+- Botões **Limpar filtros** e **Aplicar filtros**.
 
 _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../assets/README.md).)_
 
@@ -42,7 +59,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 1. Abra **Instrutores** no menu lateral ou pelo atalho da tela Início.
 2. Toque em **Atualizar instrutores** para recarregar a lista.
-3. Percorra a lista ordenada por nome.
+3. Opcionalmente, toque em **Filtros** para refinar a lista (ver 5.3).
+4. Percorra a lista ordenada por nome.
 
 **Resultado esperado:** os instrutores são exibidos em cartões com nome, contatos, escolaridade e situação.
 
@@ -50,13 +68,40 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 1. Abra **Turmas** no menu lateral ou pelo atalho da tela Início.
 2. Toque em **Atualizar turmas** para recarregar a lista.
-3. Percorra a lista ordenada por código.
+3. Opcionalmente, toque em **Filtros** para refinar a lista (ver 5.4).
+4. Percorra a lista ordenada por código.
 
 **Resultado esperado:** as turmas são exibidas em cartões com código, curso, período, quantidade de alunos e situação.
 
+### 5.3 Filtrar instrutores
+
+1. Na tela **Instrutores**, toque em **Filtros**.
+2. Preencha **Busca** (parte do nome, e-mail ou telefone) e/ou selecione **Situação** (**Todas**, **Ativo** ou **Inativo**).
+3. Toque em **Aplicar filtros**.
+
+**Resultado esperado:** a lista exibe apenas os instrutores compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em **Limpar** na tela **Instrutores** ou em **Limpar filtros** na tela de filtros. **Cancelar** fecha a tela de filtros sem aplicar alterações.
+
+### 5.4 Filtrar turmas
+
+1. Na tela **Turmas**, toque em **Filtros**.
+2. Preencha **Busca** (parte do código ou do nome do curso) e/ou selecione **Curso** e/ou **Situação** (**Todas**, **Ativa**, **Concluída** ou **Cancelada**).
+3. Toque em **Aplicar filtros**.
+
+**Resultado esperado:** a lista exibe apenas as turmas compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em **Limpar** na tela **Turmas** ou em **Limpar filtros** na tela de filtros. **Cancelar** fecha a tela de filtros sem aplicar alterações.
+
 ## 6. Campos e regras
 
-Não há campos de formulário nestas telas. O conteúdo exibido vem dos cadastros mantidos no Frontend Web.
+O conteúdo exibido vem dos cadastros mantidos no Frontend Web. Os filtros são aplicados localmente sobre os dados já carregados.
+
+| Tela | Campo | Obrigatório | Regra |
+|---|---|---|---|
+| Instrutores | Busca | Não | Trecho do nome, e-mail corporativo/pessoal ou telefone pessoal/adicional; ignora maiúsculas/minúsculas e acentos. |
+| Instrutores | Situação | Não | **Todas**, **Ativo** ou **Inativo**. |
+| Turmas | Busca | Não | Trecho do código da turma ou do nome do curso; ignora maiúsculas/minúsculas e acentos. |
+| Turmas | Curso | Não | **Todos** ou um curso cadastrado. |
+| Turmas | Situação | Não | **Todas**, **Ativa**, **Concluída** ou **Cancelada**. |
+
+Os filtros de cada tela podem ser combinados; a opção padrão (**Todas**/**Todos**) não restringe o resultado. Os filtros permanecem aplicados ao tocar em **Atualizar**.
 
 ## 7. Prévias, confirmações e efeitos
 
@@ -67,8 +112,8 @@ Não há campos de formulário nestas telas. O conteúdo exibido vem dos cadastr
 
 | Mensagem exibida | Causa provável | Como agir |
 |---|---|---|
-| “Nenhum instrutor encontrado.” | Não há instrutores cadastrados. | Cadastre instrutores no Web. |
-| “Nenhuma turma encontrada.” | Não há turmas cadastradas. | Cadastre turmas no Web. |
+| “Nenhum instrutor encontrado.” | Não há instrutores cadastrados ou nenhum instrutor corresponde aos filtros ativos. | Ajuste ou limpe os filtros; se necessário, cadastre instrutores no Web. |
+| “Nenhuma turma encontrada.” | Não há turmas cadastradas ou nenhuma turma corresponde aos filtros ativos. | Ajuste ou limpe os filtros; se necessário, cadastre turmas no Web. |
 | “Não foi possível conectar ao servidor. Verifique a rede.” | Sem conexão ou API inacessível. | Verifique a rede e toque em **Atualizar**. |
 | “Tempo limite excedido ao comunicar com a API.” | API lenta ou indisponível. | Aguarde e tente novamente. |
 | Mensagem da API (ex.: permissão negada) | Falha de consulta ou acesso. | Leia o texto exibido e tente novamente. |
@@ -78,7 +123,8 @@ Não há campos de formulário nestas telas. O conteúdo exibido vem dos cadastr
 
 - **Somente leitura** na v1 (pendência PT-06/PF-05): para cadastrar ou alterar dados, use o Frontend Web.
 - As listas são ordenadas por nome (instrutores) e por código (turmas).
-- O aplicativo faz cache em memória das consultas de apoio; **Atualizar** força a recarga dos dados da tela.
+- Os filtros de **Instrutores** e **Turmas** ficam visíveis no resumo da tela e podem ser removidos rapidamente pelo botão **Limpar**.
+- O aplicativo faz cache em memória das consultas de apoio; **Atualizar** força a recarga dos dados da tela e reaplica os filtros ativos.
 
 ## 10. Referências
 

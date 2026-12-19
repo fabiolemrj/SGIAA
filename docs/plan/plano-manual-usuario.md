@@ -82,7 +82,7 @@ docs/manual/
 │   ├── login-e-inicio.md
 │   ├── agenda.md                 # Calendário (Mês/Semana/Dia), Lista, filtros, evento
 │   ├── programacoes.md           # Consulta, detalhes, reorganização
-│   ├── cadastros-consulta.md     # Instrutores e Turmas (somente leitura)
+│   ├── cadastros-consulta.md     # Instrutores e Turmas (somente leitura, com filtros)
 │   ├── sobre-e-licenca.md
 │   └── solucao-problemas.md      # Rede, sessão expirada, HTTPS
 └── assets/
@@ -125,13 +125,17 @@ Fonte: `src/mobile/SGIAA.Mobile/Views`, `AppShell.xaml` e `docs/mobile/documenta
 | Tela | Descrição para o manual |
 |---|---|
 | Login | Autenticação com e-mail/senha; restauração de sessão. |
-| Início | Saudação, data atual e atalhos para módulos. |
+| Início | Saudação, data atual e atalhos para Agenda, Programações, Instrutores e Turmas. |
 | Agenda | Alternância Calendário/Lista, visões Mês/Semana/Dia, filtros e encontros. |
 | Filtros da Agenda | Seleção de curso, disciplina, instrutor e turma; Limpar/Aplicar. |
 | Detalhes do Encontro | Dados e acesso à programação. |
-| Programações / Detalhes | Consulta e reorganização conforme permissão. |
-| Instrutores / Turmas | Consulta somente leitura. |
-| Sobre / Licença AGPL-3.0 | Versão, direitos, licença e créditos. |
+| Programações / Detalhes | Consulta com filtros (curso, disciplina, instrutor e turma) e reorganização conforme permissão. |
+| Filtros de Programações | Seleção de curso, disciplina, instrutor e turma; Limpar/Aplicar. |
+| Instrutores | Consulta somente leitura com filtros de busca e situação. |
+| Filtros de Instrutores | Busca (nome, e-mail ou telefone) e situação (Ativo/Inativo); Limpar/Aplicar. |
+| Turmas | Consulta somente leitura com filtros de busca, curso e situação. |
+| Filtros de Turmas | Busca (código ou curso), curso e situação (Ativa/Concluída/Cancelada); Limpar/Aplicar. |
+| Sobre / Licença AGPL-3.0 | Versão, direitos, licença e créditos; acesso pelo menu lateral. |
 | Sair | Encerramento da sessão. |
 
 **Diferenças que o manual deve deixar explícitas:**

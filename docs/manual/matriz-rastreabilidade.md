@@ -1,7 +1,7 @@
 # Matriz de rastreabilidade — Manual do Usuário SGIAA
 
-**Versão:** 0.1
-**Última atualização:** 17/12/2026
+**Versão:** 0.2
+**Última atualização:** 19/12/2026
 
 Controle de cobertura do manual: cada tela/operação deve apontar para a regra funcional, a permissão exigida, o capítulo que a documenta e as capturas de tela.
 
@@ -42,11 +42,11 @@ Controle de cobertura do manual: cada tela/operação deve apontar para a regra 
 | M02 | Início | §20.2 | — | Autenticado | [Login e Início](./mobile/login-e-inicio.md) | A definir | Em revisão |
 | M03 | Agenda — Calendário (Mês/Semana/Dia), Lista e filtros | §13.4 | §11 | Autenticado | [Agenda](./mobile/agenda.md) | A definir | Em revisão |
 | M04 | Detalhes do Encontro | §13 | §11 | Autenticado | [Agenda](./mobile/agenda.md) | A definir | Em revisão |
-| M05 | Programações e Detalhes da Programação | §13, §17 | §11 | Autenticado | [Programações](./mobile/programacoes.md) | A definir | Em revisão |
+| M05 | Programações — lista com filtros (curso, disciplina, instrutor e turma) e Detalhes da Programação | §13, §17 | §11 | Autenticado | [Programações](./mobile/programacoes.md) | A definir | Em revisão |
 | M06 | Reorganização (prévia e confirmação) | §17 | §15 | `CALENDARIO_REORGANIZAR_PERIODOS` | [Programações](./mobile/programacoes.md) | A definir | Em revisão |
-| M07 | Instrutores (consulta) | §9, §17.1 | §7 | Autenticado | [Consulta de cadastros](./mobile/cadastros-consulta.md) | A definir | Em revisão |
-| M08 | Turmas (consulta) | §11, §17.1 | §9 | Autenticado | [Consulta de cadastros](./mobile/cadastros-consulta.md) | A definir | Em revisão |
-| M09 | Sobre e Licença AGPL-3.0 | — | — | — | [Sobre e licença](./mobile/sobre-e-licenca.md) | A definir | Em revisão |
+| M07 | Instrutores (consulta com filtros de busca e situação) | §9, §17.1 | §7 | Autenticado | [Consulta de cadastros](./mobile/cadastros-consulta.md) | A definir | Em revisão |
+| M08 | Turmas (consulta com filtros de busca, curso e situação) | §11, §17.1 | §9 | Autenticado | [Consulta de cadastros](./mobile/cadastros-consulta.md) | A definir | Em revisão |
+| M09 | Sobre e Licença AGPL-3.0 (acesso pelo menu lateral) | — | — | — | [Sobre e licença](./mobile/sobre-e-licenca.md) | A definir | Em revisão |
 | M10 | Sair | §4.3 | §2 | Autenticado | [Login e Início](./mobile/login-e-inicio.md) | A definir | Em revisão |
 
 ## Constatações da Fase 1 (código x documentação)

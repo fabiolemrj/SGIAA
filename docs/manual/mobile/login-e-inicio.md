@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Mobile (.NET MAUI)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -31,7 +31,7 @@ Documentar o acesso ao aplicativo, a restauração de sessão, a tela **Início*
 
 - Logo do SGIAA, título **SGIAA** e subtítulo **Gestão de Instrutores e Agenda Acadêmica**.
 - Cartão com **Olá, <nome>** (ou **Olá, Usuário** se o nome não estiver disponível), e-mail do usuário (quando existente) e a data atual por extenso em pt-BR.
-- Seção **Acesso rápido** com botões: **Agenda**, **Programações**, **Instrutores**, **Turmas** e **Sobre o SGIAA**.
+- Seção **Acesso rápido** com botões: **Agenda**, **Programações**, **Instrutores** e **Turmas**.
 - Rodapé informativo: **Use o menu para navegar entre os módulos. Programações abertas podem ser reorganizadas na Agenda.**
 
 _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../assets/README.md).)_
@@ -51,7 +51,7 @@ Se já existir uma sessão salva e válida, o aplicativo abre diretamente a áre
 
 ### 5.2 Navegar pela tela Início
 
-1. Toque em um dos atalhos de **Acesso rápido** (**Agenda**, **Programações**, **Instrutores**, **Turmas** ou **Sobre o SGIAA**), ou abra o **menu lateral** e escolha o módulo.
+1. Toque em um dos atalhos de **Acesso rápido** (**Agenda**, **Programações**, **Instrutores** ou **Turmas**), ou abra o **menu lateral** e escolha o módulo desejado (incluindo **Sobre**).
 
 **Resultado esperado:** o módulo escolhido é exibido.
 
@@ -90,6 +90,7 @@ Se já existir uma sessão salva e válida, o aplicativo abre diretamente a áre
 
 - Não há autoatendimento de recuperação de senha; solicite ao administrador a alteração em **Usuários** no Web.
 - O nome exibido na saudação vem do token/cadastro; se ausente, o app usa **Usuário**.
+- A tela **Sobre** não possui atalho na tela **Início**: abra o **menu lateral** e toque em **Sobre**.
 - Use **Sair** ao terminar o uso em dispositivos compartilhados.
 
 ## 10. Referências

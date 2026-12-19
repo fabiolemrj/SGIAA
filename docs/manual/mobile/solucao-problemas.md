@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Mobile (.NET MAUI)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -30,10 +30,12 @@ Reunir as situações mais comuns no uso do aplicativo e como resolvê-las.
 | Mensagem da API (ex.: permissão negada, conflito, validação) | Agenda, Programações, Instrutores, Turmas | Operação não autorizada ou regra de negócio violada. | Leia o texto exibido; ajuste o contexto no Web ou solicite a permissão ao administrador. |
 | “Nenhum encontro encontrado.” | Agenda | Sem encontros no dia/período ou filtros restritivos. | Troque o dia/período, toque em **Hoje** ou limpe os filtros. |
 | “A data final não pode ser anterior à data inicial.” | Agenda (Lista) | Intervalo invertido. | Corrija **Início** e **Fim**. |
-| “Nenhuma programação cadastrada.” / “Nenhum encontro gerado para esta programação.” | Programações | Sem dados cadastrados/gerados. | Cadastre/ gere os encontros no Web. |
+| “Nenhuma programação cadastrada.” / “Nenhum encontro gerado para esta programação.” | Programações | Sem dados cadastrados/gerados ou filtros restritivos. | Limpe ou ajuste os filtros; cadastre/gere os encontros no Web. |
 | “Não é possível reorganizar” | Programações | Prévia não cobre a carga horária ou contém inconsistências. | Leia os erros/avisos e corrija a programação no Web. |
-| “Nenhum instrutor encontrado.” / “Nenhuma turma encontrada.” | Instrutores / Turmas | Cadastros inexistentes. | Cadastre no Web. |
+| “Nenhum instrutor encontrado.” / “Nenhuma turma encontrada.” | Instrutores / Turmas | Cadastros inexistentes ou filtros restritivos. | Limpe ou ajuste os filtros; se necessário, cadastre no Web. |
 | “Não foi possível carregar o texto da licença.” | Licença | Falha ao ler o arquivo empacotado. | Reabra o app; se persistir, reinstale/atualize. |
+
+Em **Instrutores**, **Programações** e **Turmas**, se a lista aparecer vazia, verifique o resumo de filtros no topo da tela e toque em **Limpar** (ou abra **Filtros > Limpar filtros**).
 
 ## 4. Sem ação de reorganização?
 

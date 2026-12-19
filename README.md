@@ -72,16 +72,19 @@ npm run build
 npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-Mobile (.NET MAUI — Fase 6; escopo: tela inicial, agenda, programações/encontros, reorganização e consultas).
+Mobile (.NET MAUI — Fase 6; escopo: tela inicial, agenda, programações/encontros, reorganização, consultas com filtros e Sobre pelo menu lateral).
 O Mobile possui solution própria em `src/mobile/SGIAA.Mobile.sln`, separada da `SGIAA.sln`
 (backend + testes), para não acoplar o build multi-plataforma MAUI ao build do backend.
 O app usa o logo do Web (`assets/branding/logo-512.png`) como ícone e splash, e a tela
-**Início** apresenta saudação ao usuário e atalhos para os módulos:
+**Início** apresenta saudação ao usuário e atalhos para Agenda, Programações, Instrutores e
+Turmas; a tela **Sobre** e o encerramento de sessão ficam no menu lateral. As telas de
+Instrutores, Programações e Turmas possuem filtros próprios:
 
 ```powershell
 dotnet workload install maui-windows
 dotnet build src/mobile/SGIAA.Mobile.sln -f net10.0-windows10.0.19041.0
 dotnet build src/mobile/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Debug
+dotnet publish src/mobile/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Release
 ```
 
 A URL da API no Mobile é configurada em `src/mobile/SGIAA.Mobile/Services/ApiConfig.cs`

@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Mobile (.NET MAUI)
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -23,9 +23,16 @@ Consultar programações e seus encontros no Mobile e, quando o usuário possui 
 
 **Lista de Programações (título **Programações**):**
 
+- Botão **Filtros**, resumo dos filtros ativos (ex.: **Curso: … · Disciplina: … · Instrutor: … · Turma: …** ou **Sem filtros**) e botão **Limpar** (exibido quando há filtros ativos).
 - Botão **Atualizar programações**.
-- Cartões com: título **<Disciplina> — Turma <código>**, período (*dd/MM/aaaa a dd/MM/aaaa*), dias da semana (Seg, Ter…) e horário (*HH:mm - HH:mm*).
+- Cartões com: título **<Disciplina> — Turma <código>**, **Instrutor: <nome>** (ou **—** quando não houver instrutor), período (*dd/MM/aaaa a dd/MM/aaaa*), dias da semana (Seg, Ter…) e horário (*HH:mm - HH:mm*).
 - Sem registros: **Nenhuma programação cadastrada.**
+
+**Filtros de programações (tela modal, título **Filtros**):**
+
+- Título **Filtros de programações** e botão **Cancelar**.
+- Campos **Curso**, **Disciplina**, **Instrutor** e **Turma**, com as opções **Todos/Todas** e os respectivos cadastros.
+- Botões **Limpar filtros** e **Aplicar filtros**.
 
 **Detalhes da Programação:**
 
@@ -49,12 +56,21 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 1. Abra **Programações** no menu lateral ou pelo atalho da tela Início.
 2. Toque em **Atualizar programações**, se necessário, para recarregar a lista.
-3. Toque em uma programação na lista.
-4. Na tela de detalhes, consulte o período, os dias, o horário e a lista de encontros.
+3. Opcionalmente, toque em **Filtros** para refinar a lista.
+4. Toque em uma programação na lista.
+5. Na tela de detalhes, consulte o período, os dias, o horário e a lista de encontros.
 
 **Resultado esperado:** os detalhes da programação e seus encontros são exibidos em ordem cronológica.
 
-### 5.2 Reorganizar o período (usuários com permissão)
+### 5.2 Filtrar programações
+
+1. Na tela **Programações**, toque em **Filtros**.
+2. Selecione **Curso**, **Disciplina**, **Instrutor** e/ou **Turma** (as opções padrão **Todos/Todas** não restringem o resultado).
+3. Toque em **Aplicar filtros**.
+
+**Resultado esperado:** a lista exibe apenas as programações compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em **Limpar** na tela **Programações** ou em **Limpar filtros** na tela de filtros. **Cancelar** fecha a tela de filtros sem aplicar alterações. Os filtros permanecem aplicados ao tocar em **Atualizar programações**.
+
+### 5.3 Reorganizar o período (usuários com permissão)
 
 1. Abra os detalhes da programação.
 2. Toque em **Reorganizar período**.
@@ -69,7 +85,14 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 ## 6. Campos e regras
 
-Não há campos de formulário nestas telas.
+Não há campos de formulário para cadastro nestas telas. A tela **Filtros de programações** possui filtros combináveis aplicados localmente sobre os dados carregados:
+
+| Campo | Obrigatório | Regra |
+|---|---|---|
+| Curso | Não | **Todos** ou um curso cadastrado. |
+| Disciplina | Não | **Todas** ou uma disciplina cadastrada. |
+| Instrutor | Não | **Todos** ou um instrutor cadastrado; programações sem instrutor não correspondem a um instrutor específico. |
+| Turma | Não | **Todas** ou uma turma cadastrada. |
 
 | Aspecto | Regra |
 |---|---|
@@ -90,7 +113,7 @@ Não há campos de formulário nestas telas.
 
 | Mensagem exibida | Causa provável | Como agir |
 |---|---|---|
-| “Nenhuma programação cadastrada.” | Não há programações cadastradas. | Cadastre programações no Web. |
+| “Nenhuma programação cadastrada.” | Não há programações cadastradas ou nenhuma programação corresponde aos filtros ativos. | Ajuste ou limpe os filtros; se necessário, cadastre programações no Web. |
 | “Nenhum encontro gerado para esta programação.” | A programação ainda não teve encontros gerados. | Gere os encontros no Web. |
 | “Não é possível reorganizar” | A prévia não cobre toda a carga horária ou contém inconsistências. | Leia os erros/avisos e ajuste a programação no Web. |
 | Mensagem da API no detalhe (ex.: permissão negada, conflito) | Operação não autorizada ou conflito detectado na prévia/confirmação. | Leia o texto e corrija os dados no Web. |
@@ -101,6 +124,7 @@ Não há campos de formulário nestas telas.
 ## 9. Dicas e limitações
 
 - O Mobile não cria nem edita programações; para ajustes de dados (datas, dias, horários, instrutor, ambiente), use o Web.
+- Os filtros de **Programações** consideram os cadastros de cursos, disciplinas, instrutores e turmas; o resumo dos filtros ativos fica visível no topo da lista e pode ser limpo pelo botão **Limpar**.
 - A reorganização no Mobile equivale à do Web, porém com diálogo de confirmação nativo do aplicativo.
 - Sem `CALENDARIO_REORGANIZAR_PERIODOS`, o botão **Reorganizar período** não aparece.
 

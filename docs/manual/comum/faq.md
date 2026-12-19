@@ -2,8 +2,8 @@
 
 > **Status:** Em revisão
 > **Plataforma:** Web e Mobile
-> **Versão do manual:** 0.1
-> **Última revisão:** 17/12/2026
+> **Versão do manual:** 0.2
+> **Última revisão:** 19/12/2026
 
 ## 1. Objetivo
 
@@ -28,7 +28,7 @@ Administrador possui todas as permissões; Coordenação possui as permissões f
 ### Web x Mobile
 
 **Qual a diferença entre Web e Mobile?**
-O Web é a plataforma completa (cadastros, agenda, programações, usuários, auditoria e comunicação). O Mobile é simplificado: login, Início, Agenda, Programações (consulta e reorganização), consulta de Instrutores e Turmas, Sobre/Licença e Sair.
+O Web é a plataforma completa (cadastros, agenda, programações, usuários, auditoria e comunicação). O Mobile é simplificado: login, Início, Agenda, Programações (consulta, filtros e reorganização), consulta de Instrutores e Turmas com filtros, Sobre/Licença (acessível pelo menu lateral) e Sair.
 
 **O Mobile envia e-mails?**
 Não. O envio manual de e-mail está disponível somente no Web na v1.
@@ -71,7 +71,7 @@ Datas sem aula. Elas são ignoradas no cálculo dos encontros, que avançam para
 No Web, clique em **Sair** na barra superior; no Mobile, abra o menu lateral e toque em **Sair**. Ao expirar a sessão, você é redirecionado ao login (não há renovação automática de token nesta versão).
 
 **Onde consulto a versão e a licença do sistema?**
-No Web, em **Sobre** (menu lateral ou atalho do Início). No Mobile, em **Sobre**; a tela **Licença AGPL-3.0** permite ler o texto integral offline.
+No Web, em **Sobre** (menu lateral ou atalho do Início). No Mobile, abra o **menu lateral** e toque em **Sobre**; a tela **Licença AGPL-3.0** permite ler o texto integral offline.
 
 **Por que preciso entrar novamente?**
 A sessão expirou ou foi invalidada (HTTP 401). Entre novamente com suas credenciais.

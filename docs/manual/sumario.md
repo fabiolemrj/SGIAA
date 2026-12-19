@@ -1,7 +1,7 @@
 # Sumário — Manual do Usuário SGIAA
 
-**Versão do manual:** 0.1 (estrutura inicial)
-**Última atualização:** 17/12/2026
+**Versão do manual:** 0.2
+**Última atualização:** 19/12/2026
 
 ## Conteúdo comum
 
