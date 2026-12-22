@@ -65,8 +65,8 @@ src/mobile/
 | **Programações** | Lista de programações com disciplina, turma e instrutor; filtros por curso, disciplina, instrutor e turma; abre os detalhes da programação selecionada. |
 | **Filtros de Programações** | Modal com seleção de curso, disciplina, instrutor e turma, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Programações. |
 | **Detalhes da Programação** | Dados da programação e encontros. Exibe ações de prévia/confirmação de reorganização somente quando o usuário possui `CALENDARIO_REORGANIZAR_PERIODOS`. |
-| **Instrutores** | Consulta somente leitura dos instrutores cadastrados, com filtros por busca (nome, e-mail ou telefone) e situação (Ativo/Inativo). |
-| **Filtros de Instrutores** | Modal com campos Busca e Situação, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Instrutores. |
+| **Instrutores** | Consulta somente leitura dos instrutores cadastrados, exibindo habilitações (disciplinas com aptidão Apto), com filtros por busca (nome, e-mail ou telefone), situação (Ativo/Inativo) e disciplina habilitada. |
+| **Filtros de Instrutores** | Modal com campos Busca, Situação e Disciplina habilitada, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Instrutores. |
 | **Turmas** | Consulta somente leitura das turmas cadastradas, com filtros por busca (código ou curso), curso e situação (Ativa/Concluída/Cancelada). |
 | **Filtros de Turmas** | Modal com campos Busca, Curso e Situação, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Turmas. |
 | **Sobre** | Versão do app (`AppInfo`), direitos autorais e licença **AGPL-3.0** (alinhada à tela Sobre do frontend). Consulta `GET /sistema/informacoes` apenas para direitos, licença e link do código-fonte, com fallback local. Acessível exclusivamente pelo menu lateral (**Sobre**). |
@@ -124,4 +124,4 @@ Observações:
 | PT-08 — alvos/plataformas de distribuição MAUI | Define assinatura, loja e pipeline de build/publicação do Mobile. |
 | PT-06 / PF-05 — cadastros adicionais no Mobile | Escopo atual é somente leitura para instrutores e turmas. |
 | PF-04 / PT-05 — envio de e-mail no Mobile | Não obrigatório na v1; disponível somente no Web. |
-| Renovação automática de token | O `refreshToken` é persistido, mas a renovação automática ainda não foi implementada; em 401 a sessão é encerrada e o usuário refaz o login. |
+| Renovação automática de token | Implementada: token expirado/inválido é renovado via `auth/refresh`; se a renovação falhar (refresh ausente, expirado ou recusado), a sessão é encerrada e o usuário refaz o login. |

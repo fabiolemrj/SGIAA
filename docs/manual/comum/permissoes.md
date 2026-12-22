@@ -51,4 +51,4 @@ Os perfis criados na carga inicial do sistema servem como ponto de partida e pod
 
 - No Web, os botões de adicionar, editar, remover, ativar/inativar e a ação **Reorganizar período** ficam ocultos quando o usuário não possui a permissão correspondente; a autorização efetiva ocorre no backend, que recusa a operação com HTTP 403.
 - No Mobile, a ação de reorganização é exibida somente quando o usuário possui `CALENDARIO_REORGANIZAR_PERIODOS`.
-- Em caso de sessão expirada (HTTP 401), o usuário volta à tela de login e deve autenticar-se novamente.
+- Em caso de token expirado ou inválido, o sistema tenta renovar a sessão automaticamente; se a renovação falhar, o usuário volta à tela de login e deve autenticar-se novamente.

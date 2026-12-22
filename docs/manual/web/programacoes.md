@@ -33,6 +33,7 @@ Criar e manter programações de disciplinas para turmas, gerar os encontros da 
 **Diálogo Nova programação / Editar programação:**
 
 - Campos: **Curso**, **Módulo**, **Disciplina**, **Turma** (somente na criação), **Instrutor (opcional)**, **Ambiente (opcional)**, **Data inicial**, **Data final**, **Hora de início**, **Hora de término** e **Dias da semana** (Segunda a Domingo).
+- **Instrutor (opcional)** exibe somente instrutores ativos com aptidão **Apto** para a disciplina selecionada; sem instrutores habilitados, é exibido **Nenhum instrutor habilitado para a disciplina selecionada.**.
 - Botões **Cancelar** e **Criar** (na criação) ou **Salvar** (na edição).
 
 **Detalhes da programação:**
@@ -53,7 +54,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 2. Clique em **Nova programação**.
 3. Selecione **Curso**, depois **Módulo** e **Disciplina** (as listas são filtradas pelos itens ativos do nível anterior).
 4. Selecione a **Turma**.
-5. Opcionalmente, selecione **Instrutor** (ou **Sem instrutor**) e **Ambiente** (ou **Sem ambiente**).
+5. Opcionalmente, selecione **Instrutor** (somente habilitados com aptidão **Apto** para a disciplina, ou **Sem instrutor**) e **Ambiente** (ou **Sem ambiente**).
 6. Informe **Data inicial**, **Data final**, **Hora de início** e **Hora de término**.
 7. Marque ao menos um dia em **Dias da semana**.
 8. Clique em **Criar**.
@@ -63,7 +64,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 ### 5.2 Editar uma programação
 
 1. Na lista, clique em **Editar** (ícone de lápis) na programação desejada.
-2. Altere **Instrutor**, **Ambiente**, **Data inicial**, **Data final**, horários e/ou **Dias da semana**. Curso, módulo, disciplina e turma não são alterados na edição.
+2. Altere **Instrutor** (somente habilitados para a disciplina), **Ambiente**, **Data inicial**, **Data final**, horários e/ou **Dias da semana**. Curso, módulo, disciplina e turma não são alterados na edição. Se o instrutor atual não possuir habilitação, ele aparece como **&lt;nome&gt; (sem habilitação)** enquanto não for trocado.
 3. Clique em **Salvar**.
 
 **Resultado esperado:** a programação é atualizada e a mensagem **Programação atualizada.** é exibida.
@@ -118,7 +119,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 ### 5.8 Criar um encontro manualmente
 
 1. Em **Detalhes da programação**, clique em **Novo encontro**.
-2. No diálogo **Novo encontro**, preencha **Data**, **Hora de início**, **Hora de término**, **Duração (minutos)**, e opcionalmente **Instrutor** e **Ambiente** (previamente preenchidos com os dados da programação).
+2. No diálogo **Novo encontro**, preencha **Data**, **Hora de início**, **Hora de término**, **Duração (minutos)**, e opcionalmente **Instrutor** (somente habilitados para a disciplina da programação) e **Ambiente** (previamente preenchidos com os dados da programação).
 3. Clique em **Criar**.
 
 **Resultado esperado:** o encontro é criado e a mensagem **Encontro criado.** é exibida.
@@ -137,7 +138,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 | Módulo | Sim (criação) | Filtrado pelo curso selecionado; apenas módulos ativos. | — |
 | Disciplina | Sim (criação) | Filtrada pelo módulo selecionado; apenas disciplinas ativas. | — |
 | Turma | Sim (criação) | Lista apenas turmas ativas. | — |
-| Instrutor (opcional) | Não | Lista apenas instrutores ativos; “Sem instrutor” é permitido. | — |
+| Instrutor (opcional) | Não | Lista apenas instrutores ativos com aptidão **Apto** para a disciplina; “Sem instrutor” é permitido. | — |
 | Ambiente (opcional) | Não | Lista apenas ambientes ativos; “Sem ambiente” é permitido. | — |
 | Data inicial / Data final | Sim | Período da programação; erro **Obrigatória** se vazio. | 01/12/2026 |
 | Hora de início / Hora de término | Sim | A hora de início deve ser anterior à de término. | 19:00 / 21:00 |
@@ -174,7 +175,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 ## 9. Dicas e limitações
 
-- As opções de curso, módulo, disciplina, turma, instrutor e ambiente exibidas nos formulários consideram apenas registros ativos.
+- As opções de curso, módulo, disciplina, turma, instrutor e ambiente exibidas nos formulários consideram apenas registros ativos; instrutores também precisam estar habilitados (aptidão **Apto**) para a disciplina.
 - Na edição, os vínculos de curso, módulo, disciplina e turma não são alterados; para trocar esses dados, crie outra programação.
 - A geração não escolhe instrutor, ambiente nem horário: esses dados precisam ser informados na programação.
 - A prévia de recálculo é apenas informativa nesta versão.

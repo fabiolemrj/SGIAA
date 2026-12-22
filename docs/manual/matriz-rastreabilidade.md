@@ -57,7 +57,7 @@ Controle de cobertura do manual: cada tela/operação deve apontar para a regra 
 | 1 | No Web, os itens de menu não são ocultados por permissão; as ações de escrita (adicionar, editar, remover, ativar/inativar) e **Reorganizar período** ficam ocultas sem a permissão correspondente, e o backend recusa a operação. | Documentar que o perfil Consulta é somente visualização, que as ações de escrita ficam ocultas e que o backend valida as permissões. |
 | 2 | No Mobile, a ação de reorganização só é exibida com `CALENDARIO_REORGANIZAR_PERIODOS`. | Documentar a diferença Web x Mobile. |
 | 3 | Mobile não possui cadastros completos, usuários, auditoria nem envio de e-mail na v1. | Limitar o manual Mobile ao escopo existente e registrar a limitação. |
-| 4 | Renovação automática de token não implementada; HTTP 401 encerra a sessão. | Documentar que o usuário deve refazer o login ao ser redirecionado. |
+| 4 | Renovação automática de token via refresh token implementada no Web e no Mobile; quando a renovação não é possível (refresh ausente, expirado ou recusado), a sessão é encerrada e o usuário volta ao login. | Documentar que o usuário deve refazer o login apenas quando a renovação automática falhar. |
 | 5 | Mobile consulta instrutores e turmas somente em leitura (PF-05/PT-06). | Registrar como limitação e não prometer edição. |
 | 6 | Perfil **Coordenação** não recebe `USUARIOS_ADMINISTRAR` no seed inicial. | Explicar a diferença entre perfis iniciais na página de permissões. |
 | 7 | No Web, **Recalcular** exibe apenas a prévia do recálculo, sem ação de confirmação na interface. | Documentar como limitação e orientar o uso da **Reorganização** para efetivar mudanças de período. |

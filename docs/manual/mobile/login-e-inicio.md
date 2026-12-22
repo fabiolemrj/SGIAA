@@ -73,7 +73,7 @@ Se já existir uma sessão salva e válida, o aplicativo abre diretamente a áre
 
 - O login apenas autentica o usuário; nenhum dado é alterado.
 - A sessão é armazenada de forma segura no dispositivo e restaurada na abertura enquanto o token for válido.
-- Em HTTP 401 (sessão expirada/inválida), a sessão é limpa e o aplicativo retorna ao **Login**; não há renovação automática de token nesta versão.
+- Se o token expirar ou for invalidado (HTTP 401), o aplicativo tenta renovar a sessão automaticamente com o refresh token. Se a renovação não for possível (refresh token ausente, expirado ou recusado), a sessão é limpa e o aplicativo retorna ao **Login**.
 
 ## 8. Erros e mensagens
 
@@ -84,7 +84,7 @@ Se já existir uma sessão salva e válida, o aplicativo abre diretamente a áre
 | “Não foi possível conectar ao servidor. Verifique a rede.” | Sem conexão ou API inacessível. | Verifique a rede e tente novamente. |
 | “Tempo limite excedido ao comunicar com a API.” | API lenta ou indisponível. | Aguarde e tente novamente. |
 | “Erro inesperado: <mensagem>” | Falha não prevista. | Feche e abra o aplicativo; persista, acione o suporte. |
-| Retorno inesperado ao **Login** | Sessão expirada ou invalidada. | Entre novamente com suas credenciais. |
+| Retorno inesperado ao **Login** | Sessão expirada ou invalidada sem renovação automática possível. | Entre novamente com suas credenciais. |
 
 ## 9. Dicas e limitações
 

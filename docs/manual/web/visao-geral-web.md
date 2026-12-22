@@ -71,7 +71,7 @@ Não há campos de entrada nesta estrutura. A navegação não altera dados.
 
 | Mensagem exibida | Causa provável | Como agir |
 |---|---|---|
-| Redirecionamento para o **Login** | Sessão expirada ou inválida. | Entre novamente. |
+| Redirecionamento para o **Login** | Sessão expirada ou inválida e sem renovação automática possível. | Entre novamente. |
 | Mensagem de erro específica do módulo (ex.: “Não foi possível consultar a agenda.”) | Falha na API, permissão insuficiente ou dado inválido. | Leia o detalhe exibido, ajuste os dados e tente novamente. Se persistir, acione o administrador. |
 
 ## 9. Dicas e limitações

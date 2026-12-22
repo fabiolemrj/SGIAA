@@ -26,7 +26,7 @@ Reunir as situações mais comuns no uso do aplicativo e como resolvê-las.
 | “Não foi possível conectar ao servidor. Verifique a rede.” | Qualquer tela | Sem conexão ou API inacessível. | Verifique Wi‑Fi/dados móveis, a rede local e se a API está em execução; toque em **Tentar novamente**/**Atualizar**. |
 | “Tempo limite excedido ao comunicar com a API.” | Qualquer tela | API lenta ou indisponível. | Aguarde e tente novamente. |
 | “Erro inesperado: <mensagem>” | Qualquer tela | Falha não prevista. | Feche e abra o aplicativo; persista, acione o suporte. |
-| Retorno inesperado à tela de **Login** | Qualquer tela | Sessão expirada ou invalidada (HTTP 401). | Entre novamente; não há renovação automática de token nesta versão. |
+| Retorno inesperado à tela de **Login** | Qualquer tela | Sessão expirada ou invalidada (HTTP 401) e renovação automática não foi possível. | Entre novamente com suas credenciais. |
 | Mensagem da API (ex.: permissão negada, conflito, validação) | Agenda, Programações, Instrutores, Turmas | Operação não autorizada ou regra de negócio violada. | Leia o texto exibido; ajuste o contexto no Web ou solicite a permissão ao administrador. |
 | “Nenhum encontro encontrado.” | Agenda | Sem encontros no dia/período ou filtros restritivos. | Troque o dia/período, toque em **Hoje** ou limpe os filtros. |
 | “A data final não pode ser anterior à data inicial.” | Agenda (Lista) | Intervalo invertido. | Corrija **Início** e **Fim**. |

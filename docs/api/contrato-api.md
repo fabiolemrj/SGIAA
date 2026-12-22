@@ -80,6 +80,7 @@ Operações que gerem múltiplas alterações separam:
 | `/api/v1/instrutores/{id}/qualificacoes` | gerenciar qualificações | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/instrutores/{id}/disponibilidades` | gerenciar disponibilidade | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/instrutores/{id}/aptidoes` | consultar e avaliar aptidões | `INSTRUTOR_APTIDAO_ALTERAR` (escrita) |
+| `/api/v1/instrutores/aptos` | instrutores ativos com aptidão **Apto** para uma disciplina (`disciplinaId`) | autenticado (consulta) |
 | `/api/v1/cursos` | cursos | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/modulos` | módulos | `REGISTROS_GERENCIAR` (escrita) |
 | `/api/v1/disciplinas` | disciplinas e sequência | `REGISTROS_GERENCIAR` (escrita) |
@@ -176,6 +177,13 @@ Prefixo: `/api/v1/turmas/{turmaId:int}/ocorrencias`. A turma deve existir (`404`
 - `instrutorId`: obrigatório para `tipo = 5`; opcional nos demais tipos; quando informado, o instrutor deve existir.
 - Turma cancelada: escrita retorna `400`; consulta continua disponível.
 - Auditoria: módulo `Turmas`, operações `CriarOcorrencia`, `AtualizarOcorrencia` e `RemoverOcorrencia`.
+
+### 5.5 Habilitação do instrutor para alocação (implementado)
+
+- `InstrutorResponse` inclui `disciplinasAptas` (`int[]`): ids das disciplinas com aptidão **Apto** do instrutor, retornados em `GET /api/v1/instrutores`, `GET /api/v1/instrutores/{id}` e `GET /api/v1/instrutores/aptos`.
+- `GET /api/v1/instrutores/aptos?disciplinaId={id}`: retorna os instrutores **ativos** com aptidão **Apto** para a disciplina informada (`InstrutorResponse[]`, ordenado por nome). Usado pelas telas de programação e encontro para restringir a seleção de instrutor.
+- `POST /api/v1/programacoes` e `PUT /api/v1/programacoes/{id}`: quando `instrutorId` é informado (e, na atualização, diferente do instrutor atual), o instrutor deve existir, estar ativo e possuir aptidão **Apto** para a disciplina da programação; caso contrário retorna `400` com `detail` `O instrutor não está apto para a disciplina.`.
+- `POST /api/v1/encontros` e `PUT /api/v1/encontros/{id}`: mesma validação usando a disciplina da programação do encontro, aplicada ao informar um instrutor (e, no remanejamento, diferente do instrutor atual).
 
 ---
 

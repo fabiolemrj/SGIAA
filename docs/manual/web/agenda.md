@@ -107,7 +107,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 ### 5.7 Remanejar o encontro
 
 1. Nos detalhes do encontro, clique em **Remanejar**.
-2. No diálogo **Remanejar encontro**, altere **Data**, **Hora de início**, **Hora de término**, **Instrutor (opcional)** e/ou **Ambiente (opcional)**.
+2. No diálogo **Remanejar encontro**, altere **Data**, **Hora de início**, **Hora de término**, **Instrutor (opcional)** e/ou **Ambiente (opcional)**. A lista de **Instrutor** exibe somente instrutores ativos habilitados (aptidão **Apto**) para a disciplina da programação.
 3. Clique em **Salvar**.
 
 **Resultado esperado:** o encontro é atualizado, o diálogo fecha e a agenda é recarregada. Conflitos de disponibilidade, aptidão, sobreposição ou capacidade impedem o salvamento e exibem o motivo.
@@ -126,7 +126,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 | Curso / Disciplina / Instrutor / Turma | Não | Filtros combináveis; opção padrão “Todos/Todas”. | — |
 | Data | Sim (remanejar) | Data do encontro. | 10/12/2026 |
 | Hora de início / Hora de término | Sim | A hora de início deve ser anterior à hora de término. | 19:00 / 21:00 |
-| Instrutor (opcional) | Não | “Sem instrutor” mantém o encontro sem instrutor. Instrutores inativos não são listados. | — |
+| Instrutor (opcional) | Não | “Sem instrutor” mantém o encontro sem instrutor. São listados somente instrutores ativos com aptidão **Apto** para a disciplina da programação. | — |
 | Ambiente (opcional) | Não | “Sem ambiente” mantém o encontro sem ambiente. Ambientes inativos não são listados. | — |
 | Situação | Sim | Programada, Realizada, Cancelada, Remarcada ou Pendente. | Programada |
 

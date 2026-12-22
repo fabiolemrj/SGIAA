@@ -141,7 +141,7 @@ Fonte: `src/mobile/SGIAA.Mobile/Views`, `AppShell.xaml` e `docs/mobile/documenta
 **Diferenças que o manual deve deixar explícitas:**
 - Mobile não possui cadastros completos nem envio de e-mail na v1.
 - Mobile não atende instrutores.
-- Renovação automática de token não implementada: em sessão expirada, o usuário volta ao login.
+- Renovação automática de token implementada: ao expirar/invalidar, o sistema tenta renovar via refresh token; se a renovação falhar, o usuário volta ao login.
 - Funcionalidades dependem de permissão resolvida pelo backend; o app apenas exibe ou oculta ações.
 
 ---
@@ -244,7 +244,7 @@ Permissões a mapear com atenção especial:
 | PT-06/PF-05 — cadastros adicionais no Mobile | Pode alterar escopo do manual Mobile | Documentar apenas o implementado; indicar como “previsto para evolução” quando citado. |
 | PT-08 — distribuição/assinatura Mobile | Instruções de instalação podem mudar | Usar instruções genéricas até definição. |
 | PF-04/PT-05 — e-mail no Mobile | Manual Mobile não deve prometer envio | Registrar limitação na seção de Comunicação. |
-| Renovação automática de token | Sessão expirada gera logout | Documentar comportamento atual e como refazer login. |
+| Renovação automática de token | Sessão expirada tenta renovar via refresh token | Documentar que o logout ocorre apenas quando a renovação não é possível, e como refazer login. |
 | Interface em evolução | Capturas e passos desatualizam | Definir revisão do manual a cada release; registrar data/versão. |
 | Divergência UI × documentação funcional | Informação incorreta | Escalar como bug de interface ou de documentação; não mascarar. |
 

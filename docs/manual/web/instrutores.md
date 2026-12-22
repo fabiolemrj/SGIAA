@@ -33,7 +33,8 @@ Cadastrar e consultar instrutores e manter suas informações complementares: qu
 
 **Diálogo Novo instrutor / Editar instrutor:**
 
-- Campos: **Nome completo**, **E-mail corporativo**, **E-mail pessoal**, **Telefone pessoal**, **Telefone adicional**, **Escolaridade** e caixa **Possui certificações**.
+- Campos: **Nome completo**, **E-mail corporativo**, **E-mail pessoal**, **Telefone pessoal**, **Telefone adicional**, **Escolaridade**, caixa **Possui certificações** e, para perfis com `INSTRUTOR_APTIDAO_ALTERAR`, o campo de seleção múltipla **Disciplinas habilitadas** (somente disciplinas ativas).
+- O campo **Disciplinas habilitadas** representa a habilitação do instrutor (aptidão **Apto**): marcar cria/avalia a aptidão como **Apto**; desmarcar avalia a aptidão existente como **Não apto**.
 - Botões **Cancelar** e **Criar** (novo) ou **Salvar** (edição).
 
 **Detalhes do instrutor:**
@@ -71,14 +72,15 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 2. Clique em **Novo instrutor**.
 3. Preencha **Nome completo** e os demais dados desejados (e-mails, telefones, escolaridade).
 4. Marque **Possui certificações** se aplicável.
-5. Clique em **Criar**.
+5. Se possuir a permissão `INSTRUTOR_APTIDAO_ALTERAR`, selecione em **Disciplinas habilitadas** as disciplinas para as quais o instrutor está habilitado (aptidão **Apto**).
+6. Clique em **Criar**.
 
 **Resultado esperado:** o instrutor é criado e a mensagem **Instrutor criado.** é exibida; a lista é atualizada.
 
 ### 5.2 Editar um instrutor
 
 1. Na lista, clique em **Editar** (ícone de lápis) ou abra os **Detalhes** e clique em **Editar**.
-2. Altere os dados desejados.
+2. Altere os dados desejados e, se tiver `INSTRUTOR_APTIDAO_ALTERAR`, ajuste **Disciplinas habilitadas**.
 3. Clique em **Salvar**.
 
 **Resultado esperado:** a mensagem **Instrutor atualizado.** é exibida e os dados são atualizados.
@@ -127,6 +129,7 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 | Telefone pessoal / Telefone adicional | Não | Até 20 caracteres. | (19) 99999-0000 |
 | Escolaridade | Não | Até 100 caracteres. | Superior completo |
 | Possui certificações | Não | Caixa de seleção. | — |
+| Disciplinas habilitadas | Não | Somente disciplinas ativas; exige `INSTRUTOR_APTIDAO_ALTERAR`. Marcar cria/avalia a aptidão como **Apto**; desmarcar avalia como **Não apto**. | Algoritmos |
 | Nome/Título (currículo) | Sim | Até 200 caracteres; erro **Informe o nome/título**. | Formação em Docência |
 | Instituição (currículo) | Não | Até 200 caracteres. | Universidade X |
 | Carga horária (currículo) | Não | Maior que zero; erro **A carga horária deve ser maior que zero**. | 40 |
@@ -144,7 +147,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 - **Ativar** devolve o instrutor à situação ativa.
 - Alterações de disponibilidade não apagam o histórico.
 - Formações e certificações **não** concedem aptidão automaticamente; a decisão de aptidão é humana e registrada.
-- Somente **Apto** habilita novos agendamentos.
+- Somente **Apto** habilita novos agendamentos: nas programações e encontros, a lista de instrutores exibe apenas instrutores habilitados para a disciplina.
+- No cadastro do instrutor, **Disciplinas habilitadas** sincroniza a aptidão: marcar cria/avalia como **Apto** e desmarcar avalia a aptidão existente como **Não apto**.
 - As alterações são registradas na auditoria.
 
 ## 8. Erros e mensagens

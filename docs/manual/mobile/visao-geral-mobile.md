@@ -70,14 +70,14 @@ Não há campos de formulário nesta visão geral.
 |---|---|---|
 | “Não foi possível conectar ao servidor. Verifique a rede.” | Sem conexão ou API inacessível. | Verifique a rede/Wi‑Fi e tente novamente. |
 | “Tempo limite excedido ao comunicar com a API.” | API lenta ou indisponível. | Aguarde e toque em **Atualizar**/**Tentar novamente**. |
-| Retorno inesperado à tela de **Login** | Sessão expirada ou invalidada (HTTP 401). | Entre novamente com suas credenciais. |
+| Retorno inesperado à tela de **Login** | Sessão expirada ou invalidada sem renovação automática possível. | Entre novamente com suas credenciais. |
 | Mensagem de erro devolvida pela API (ex.: permissão negada) | Operação não autorizada ou dado inválido. | Leia o texto exibido; persista, procure o administrador. |
 
 ## 9. Dicas e limitações
 
 - **Sem envio de e-mail** no Mobile (pendência PF-04/PT-05).
 - **Sem cadastros completos**: Instrutores e Turmas são somente leitura (pendência PT-06/PF-05).
-- Não há renovação automática de token: em sessão expirada, o usuário volta ao Login.
+- Se o token expirar ou ficar inválido, o aplicativo tenta renovar a sessão automaticamente com o refresh token; quando a renovação não é possível, o usuário volta ao Login.
 - As ações disponíveis dependem das permissões validadas no backend; no Mobile a ação de reorganização só é exibida quando o usuário possui a permissão específica.
 - As listas de Instrutores, Programações e Turmas possuem filtros locais aplicados sobre os dados carregados da API.
 - Em desenvolvimento, o Android permite tráfego HTTP local; em produção, exige-se HTTPS.

@@ -58,6 +58,7 @@
 - Sistema apresenta qualificações para apoiar análise; decisão final é humana.
 - Formação/certificação **não** concede aptidão automaticamente.
 - Somente **Apto** habilita novos agendamentos.
+- Alocação em programação ou encontro (criação ou troca de instrutor) exige instrutor ativo e aptidão **Apto** para a disciplina; manter o instrutor já alocado sem alteração não é bloqueado.
 
 ## 7. Consultas de instrutores (Func. §9)
 

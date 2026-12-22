@@ -16,7 +16,7 @@ Reunir mensagens de erro e situações recorrentes (acesso, sessão, conflitos d
 | “Informe o e-mail” / “E-mail inválido” / “Informe a senha” | Web | Campos vazios ou e-mail em formato inválido. | Preencha/corrija os campos. |
 | “Não foi possível entrar. Verifique suas credenciais.” (ou *detail* da API) | Web | E-mail/senha inválidos, usuário inativo ou falha de autenticação. | Confira os dados; se necessário, solicite redefinição ao administrador. |
 | “Informe e-mail e senha.” | Mobile | Campos em branco. | Preencha e-mail e senha. |
-| Redirecionamento inesperado ao **Login** | Web e Mobile | Sessão expirada ou invalidada (HTTP 401). | Entre novamente; não há renovação automática de token. |
+| Redirecionamento inesperado ao **Login** | Web e Mobile | Sessão expirada ou invalidada e sem renovação automática possível (refresh token ausente, expirado ou recusado). | Entre novamente com suas credenciais. |
 | “Não foi possível conectar ao servidor. Verifique a rede.” | Mobile | Sem conexão ou API inacessível. | Verifique a rede e tente novamente. |
 | “Tempo limite excedido ao comunicar com a API.” | Mobile | API lenta ou indisponível. | Aguarde e tente novamente. |
 | “Erro inesperado: <mensagem>” | Mobile | Falha não prevista. | Reabra o aplicativo; persista, acione o suporte. |

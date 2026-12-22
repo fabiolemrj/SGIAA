@@ -74,13 +74,13 @@ Datas sem aula. Elas são ignoradas no cálculo dos encontros, que avançam para
 ### Conta e sistema
 
 **Como sair com segurança?**
-No Web, clique em **Sair** na barra superior; no Mobile, abra o menu lateral e toque em **Sair**. Ao expirar a sessão, você é redirecionado ao login (não há renovação automática de token nesta versão).
+No Web, clique em **Sair** na barra superior; no Mobile, abra o menu lateral e toque em **Sair**. Se o token expirar ou ficar inválido, o sistema tenta renovar a sessão automaticamente; quando a renovação não é possível, você é redirecionado ao login.
 
 **Onde consulto a versão e a licença do sistema?**
 No Web, em **Sobre** (menu lateral ou atalho do Início). No Mobile, abra o **menu lateral** e toque em **Sobre**; a tela **Licença AGPL-3.0** permite ler o texto integral offline.
 
 **Por que preciso entrar novamente?**
-A sessão expirou ou foi invalidada (HTTP 401). Entre novamente com suas credenciais.
+A sessão expirou ou foi invalidada e não foi possível renová-la automaticamente. Entre novamente com suas credenciais.
 
 ## 3. Referências
 
