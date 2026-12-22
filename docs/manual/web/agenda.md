@@ -104,6 +104,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 **Resultado esperado:** a situação é atualizada, o diálogo fecha e a agenda é recarregada. A alteração é registrada na auditoria e no histórico do encontro.
 
+> **Cancelamento:** ao selecionar **Cancelada**, o diálogo exibe um aviso e, ao salvar, o sistema cancela o encontro e **reorganiza automaticamente** a programação e as disciplinas subsequentes da turma, na mesma operação (ver [Reorganização](./reorganizacao.md) — seção 7). Se o encontro não for o último encontro ativo da disciplina, a carga é reposta nos encontros seguintes; se for o último, o período da disciplina é reduzido e as disciplinas seguintes são antecipadas.
+
 ### 5.7 Remanejar o encontro
 
 1. Nos detalhes do encontro, clique em **Remanejar**.
@@ -111,6 +113,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 3. Clique em **Salvar**.
 
 **Resultado esperado:** o encontro é atualizado, o diálogo fecha e a agenda é recarregada. Conflitos de disponibilidade, aptidão, sobreposição ou capacidade impedem o salvamento e exibem o motivo.
+
+> **Remanejamento manual com reorganização:** ao alterar **Data** ou **Horário**, o encontro é marcado como **Fixado** na nova data e o sistema **reorganiza automaticamente** o restante da disciplina e as disciplinas subsequentes da turma. Se a nova data coincidir com outro encontro da disciplina, o encontro conflitante é remanejado automaticamente para a próxima data livre. Alterar apenas instrutor/ambiente não fixa o encontro nem dispara reorganização.
 
 ### 5.8 Consultar o histórico do encontro
 
@@ -132,9 +136,11 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 ## 7. Prévias, confirmações e efeitos
 
-- Alterar situação e remanejar aplicam-se ao encontro selecionado e são registrados no histórico e na auditoria.
-- Alterações não modificam automaticamente os demais encontros da programação.
-- Encontros com situação **Realizada** são preservados pela reorganização e pelo recálculo.
+- Alterar situação e remanejar são registrados no histórico do encontro e na auditoria.
+- **Cancelar** um encontro (`Situação = Cancelada`) reorganiza automaticamente a programação e as disciplinas subsequentes da turma, na mesma transação; o encontro cancelado e seu histórico são preservados e a data cancelada não é reutilizada.
+- Alterar **data/horário** no **Remanejar** fixa o encontro na nova data e reorganiza o restante da disciplina e as disciplinas subsequentes; alterar apenas instrutor/ambiente não altera os demais encontros.
+- Demais alterações de situação (Programada, Realizada, Remarcada, Pendente) aplicam-se somente ao encontro selecionado.
+- Encontros com situação **Realizada**, **Cancelada** ou **Fixado** são preservados pela reorganização e pelo recálculo.
 - Se a agenda abrir sem encontros no período atual na primeira carga, o sistema procura a data do primeiro encontro existente e posiciona o calendário nesse período.
 
 ## 8. Erros e mensagens

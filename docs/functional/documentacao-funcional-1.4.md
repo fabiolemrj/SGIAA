@@ -584,6 +584,30 @@ recalculando encontros.
 -   O sistema deve indicar claramente quais encontros e períodos serão
     afetados.
 
+### 17.4 Reorganização em cadeia
+
+-   A reorganização abrange a disciplina informada **e todas as
+    disciplinas subsequentes da mesma turma**, na ordem da sequência
+    curricular do curso; cada uma inicia no primeiro dia disponível
+    após o término da anterior.
+-   Disciplinas sem encontros gerados não são criadas automaticamente e
+    não interrompem a cadeia.
+-   Encontros realizados, cancelados e fixados manualmente são
+    preservados (com seus históricos).
+-   O cancelamento de um encontro dispara a reorganização da cadeia na
+    mesma transação:
+    -   se o encontro cancelado **não** for o último encontro ativo da
+        disciplina, a carga é reposta nos encontros seguintes (a data
+        cancelada não é reutilizada);
+    -   se for o último encontro ativo, o período da disciplina é
+        reduzido e as disciplinas subsequentes são antecipadas.
+-   O remanejamento manual de data/horário fixa o encontro na nova data
+    e reorganiza o restante da disciplina e as disciplinas subsequentes;
+    encontros conflitantes são remanejados automaticamente.
+-   A geração de encontros e o recálculo recusam disciplina que
+    iniciaria antes do término previsto da disciplina anterior da
+    sequência curricular.
+
 ## 18. Comunicação por e-mail
 
 ### 18.1 Modalidade

@@ -598,6 +598,22 @@ Não confirmar operação com conflito obrigatório.
 -   Registrar usuário, instante, motivo, escopo, valores
     anteriores/novos e resultado.
 
+**Implementação atual (API):**
+
+-   `CalendarReorganizationService` planeja a cadeia (programação +
+    disciplinas subsequentes da turma, pela ordem de `DisciplinaSequencia`)
+    via `CalendarGenerationService.RecalcularPreviaAsync` e grava em
+    transação única aberta por `IUnitOfWork` (`BeginTransactionAsync` /
+    `CommitAsync` / `RollbackAsync`), incluindo o evento de auditoria.
+-   Concorrência otimista pelo token `programacao.versao` (409 em
+    alteração simultânea) e idempotência pelo cabeçalho `Idempotency-Key`
+    (tabela `idempotencia_requisicao`).
+-   Encontros realizados, cancelados e fixos (`encontro.fixo`) são
+    preservados; o recálculo bloqueia datas de cancelados e fixos.
+-   Cancelamento de encontro (`POST /encontros/{id}/situacao`) e
+    remanejamento manual (`PUT /encontros/{id}`) disparam a reorganização
+    da cadeia na mesma transação.
+
 ## 14. Autenticação e autorização
 
 ### 14.1 Autenticação

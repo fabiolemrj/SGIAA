@@ -138,6 +138,12 @@
 - Exige `CALENDARIO_REORGANIZAR_PERIODOS`; disponível Web e Mobile.
 - Operações: encurtar, ampliar, antecipar, prorrogar período; reorganizar subsequentes.
 - Recalcular encontros (não só deslocar); preservar carga prevista (salvo autorização); preservar realizados; respeitar sequência; revalidar tudo; prévia antes da confirmação; transacional; auditoria.
+- **Cadeia:** a reorganização abrange a disciplina informada e todas as subsequentes da mesma turma, na ordem da sequência curricular; cada uma inicia no primeiro dia disponível após o término da anterior. Disciplinas sem encontros gerados não são criadas e não interrompem a cadeia.
+- **Preservados:** encontros realizados, cancelados e fixos são mantidos com histórico; datas canceladas e fixas não são reutilizadas pelo recálculo.
+- **Cancelamento:** cancelar encontro reorganiza a cadeia na mesma transação; se não for o último encontro ativo, a carga é reposta nos encontros seguintes; se for o último, o período reduz e as disciplinas seguintes antecipam.
+- **Remanejamento manual:** alterar data/horário fixa o encontro na nova data e reorganiza o restante da disciplina e as subsequentes; encontros conflitantes são remanejados automaticamente; dois fixos sobrepostos são recusados (`409`).
+- **Sequência curricular:** geração e recálculo recusam disciplina que iniciaria antes do término previsto da anterior.
+- **Concorrência e idempotência:** token de versão na programação (`409` em alteração simultânea) e `Idempotency-Key` nas operações de reorganização, cancelamento e remanejamento (`409` em repetição).
 
 ## 16. E-mail (Func. §18, Espec. Técnica §18)
 

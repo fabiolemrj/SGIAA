@@ -77,11 +77,11 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 3. Aguarde a geração da prévia.
 4. Analise o diálogo exibido:
    - Se aparecer **Não é possível reorganizar**, leia os erros/avisos e toque em **OK**. Corrija a programação no Web antes de tentar novamente.
-   - Se aparecer **Confirmar reorganização**, verifique as quantidades de encontros removidos, criados e realizados preservados, além dos avisos.
+   - Se aparecer **Confirmar reorganização**, verifique, para cada disciplina da cadeia (disciplina atual e disciplinas subsequentes da turma), as quantidades de encontros a reorganizar, a criar, realizados, cancelados e fixados preservados, o novo período e os avisos.
 5. Toque em **Confirmar** para aplicar ou em **Cancelar** para desistir.
 6. Aguarde o diálogo **Reorganização concluída** e toque em **OK**.
 
-**Resultado esperado:** os encontros são reorganizados, os encontros realizados são preservados e a lista de encontros é atualizada. A operação é registrada na auditoria.
+**Resultado esperado:** os encontros da disciplina e das disciplinas subsequentes da turma são reorganizados, os encontros realizados, cancelados e fixados são preservados e a lista de encontros é atualizada. A operação é registrada na auditoria.
 
 ## 6. Campos e regras
 
@@ -99,15 +99,19 @@ Não há campos de formulário para cadastro nestas telas. A tela **Filtros de p
 | Operações no Mobile | Apenas consulta e reorganização; não há criação, edição ou exclusão de programações no aplicativo. |
 | Prévia | Obrigatória; exibida antes da confirmação. |
 | Confirmação | Explícita, pelos botões **Confirmar** / **Cancelar**. |
-| Carga horária | Se a prévia não cobrir toda a carga horária, a reorganização não é permitida. |
+| Escopo | A programação exibida e todas as disciplinas subsequentes da mesma turma (ordem da sequência curricular). |
+| Carga horária | Se a prévia não cobrir toda a carga horária das disciplinas da cadeia, a reorganização não é permitida. |
 | Encontros realizados | Preservados pela reorganização. |
+| Encontros cancelados | Preservados (situação **Cancelada** e histórico); a data cancelada não é reutilizada. |
+| Encontros fixados | Remanejados manualmente no Web aparecem com **Data fixada manualmente** e são preservados. |
 | Permissão | `CALENDARIO_REORGANIZAR_PERIODOS`; sem ela, o botão não é exibido. |
 
 ## 7. Prévias, confirmações e efeitos
 
 - A prévia não grava alterações; a confirmação aplica a reorganização de forma transacional e revalida as condições no backend.
-- Encontros realizados não são removidos nem alterados.
-- A reorganização gera registro na auditoria e histórico dos encontros.
+- Encontros realizados, cancelados e fixados não são removidos nem alterados.
+- A reorganização gera registro na auditoria e histórico dos encontros remanejados.
+- Cancelamentos e remanejamentos manuais de encontros são feitos no Web; o Mobile apenas consulta o resultado já reorganizado.
 
 ## 8. Erros e mensagens
 

@@ -126,8 +126,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 
 ### 5.9 Remanejar, alterar situação ou consultar histórico
 
-- **Remanejar** (lápis no calendário): abre **Remanejar encontro** com **Data**, **Hora de início**, **Hora de término**, **Instrutor (opcional)** e **Ambiente (opcional)**; clique em **Salvar**. Resultado: **Encontro remanejado.**
-- **Alterar situação** (ícone de regra): abre **Alterar situação** com as opções **Programada**, **Realizada**, **Cancelada**, **Remarcada** e **Pendente**; clique em **Salvar**. Resultado: **Situação atualizada.**
+- **Remanejar** (lápis no calendário): abre **Remanejar encontro** com **Data**, **Hora de início**, **Hora de término**, **Instrutor (opcional)** e **Ambiente (opcional)**; clique em **Salvar**. Resultado: **Encontro remanejado.** Ao alterar data ou horário, o encontro fica **Fixado** na nova data (selo **Fixado** na tabela) e o restante da disciplina e as disciplinas subsequentes da turma são reorganizados automaticamente; encontros conflitantes são remanejados.
+- **Alterar situação** (ícone de regra): abre **Alterar situação** com as opções **Programada**, **Realizada**, **Cancelada**, **Remarcada** e **Pendente**; clique em **Salvar**. Resultado: **Situação atualizada.** Ao escolher **Cancelada**, a programação e as disciplinas subsequentes da turma são reorganizadas automaticamente (ver [Reorganização](./reorganizacao.md)).
 - **Histórico** (ícone de relógio): abre **Histórico do encontro**; clique em **Fechar**. Sem registros: **Sem registros de histórico.**
 
 ## 6. Campos e regras
@@ -149,7 +149,8 @@ _(As capturas de tela serão adicionadas conforme o [padrão de capturas](../ass
 ## 7. Prévias, confirmações e efeitos
 
 - **Gerar prévia** não grava dados; **Confirmar geração** grava os encontros e revalida as condições.
-- A confirmação é recusada quando: a programação já possui encontros gerados; há conflitos de instrutor ou ambiente; o período é insuficiente para a carga horária; ou nenhum encontro foi gerado.
+- A confirmação é recusada quando: a programação já possui encontros gerados; há conflitos de instrutor ou ambiente; o período é insuficiente para a carga horária; a disciplina iniciaria antes do término previsto da disciplina anterior da sequência curricular; ou nenhum encontro foi gerado.
+- Encontros remanejados manualmente (data/horário) ficam marcados como **Fixado** e são preservados nas reorganizações seguintes; encontros cancelados também são preservados (situação **Cancelada** e histórico).
 - A carga não divisível resulta no último encontro com duração reduzida; feriados e recessos são ignorados no cálculo, preservando a carga horária prevista.
 - **Recalcular** exibe apenas a prévia nesta versão.
 - **Remover** exclui a programação definida no diálogo de confirmação; a ação não é desfeita pela mensagem de sucesso exibida.

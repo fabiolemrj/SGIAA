@@ -65,6 +65,14 @@ Distinguir:
 
 Uma disciplina em turmas diferentes gera programações independentes.
 
+**Colunas e controles implementados:**
+
+- `programacao.versao` (`int`): token de concorrência otimista; incrementado a cada alteração da programação (atualização, reorganização) e verificado no `UPDATE` — alterações simultâneas resultam em `409 Conflito`.
+- `encontro.fixo` (`tinyint(1)`/booleano): encontro remanejado manualmente; permanece na data escolhida e não é recalculado pela reorganização; sua data não é reutilizada no recálculo.
+- `encontro` com situação **Cancelada** e `encontro_historico` são preservados pela reorganização; apenas encontros futuros não realizados, não cancelados e não fixos são repositionados.
+- `idempotencia_requisicao` (`id`, `chave` varchar(100), `endpoint` varchar(200), `criado_em_utc`; índice único `(endpoint, chave)`): controle de `Idempotency-Key` das operações de reorganização, cancelamento e remanejamento de encontro.
+- Migrations `Fase10ReorganizacaoCadeia` (`programacao.versao` e `idempotencia_requisicao`) e `Fase11EncontroFixo` (`encontro.fixo`).
+
 ### 2.7 E-mail e auditoria
 `email_envio`, `email_envio_tentativa` (se separar solicitação de tentativas), `auditoria_evento`.
 
@@ -89,10 +97,14 @@ Uma disciplina em turmas diferentes gera programações independentes.
 
 - Confirmação da geração de programação.
 - Recálculo de encontros após mudança de carga horária.
-- Reorganização de calendário.
+- Reorganização de calendário (em cadeia: programação e disciplinas subsequentes da turma).
+- Cancelamento de encontro com reorganização da cadeia (mesma transação).
+- Remanejamento manual de encontro com reorganização da cadeia (mesma transação).
 - Alteração em lote de encontros futuros.
 
 Em falha de validação obrigatória, rollback integral (nenhuma parte permanece aplicada).
+
+Implementação: `IUnitOfWork`/`UnitOfWork` abre a transação (`BeginTransactionAsync`/`CommitAsync`/`RollbackAsync`) e todas as gravações (encontros, período/versão das programações e evento de auditoria) participam dela; o `SaveChanges` do lote de encontros também é atômico por si só.
 
 ---
 
